@@ -1,0 +1,20 @@
+@model SuperFTPServers.Models.BenefitsStripViewModel
+<section class="strip @Model.StripClass">
+    <div class="container">
+        <div class="strip-header">
+            <h2>@Model.Heading</h2>
+        </div>
+        <div class="grid-4">
+            @foreach (var item in Model.Items)
+            {
+                <div class="card card-interactive">
+                    <div class="icon-box">
+                        @await Html.PartialAsync("_Icon", item.IconName)
+                    </div>
+                    <h3>@item.Title</h3>
+                    <p>@item.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>

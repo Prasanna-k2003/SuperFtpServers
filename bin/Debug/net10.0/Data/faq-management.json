@@ -1,0 +1,62 @@
+[
+  {
+    "category": "General",
+    "items": [
+      {
+        "question": "1. What does server management include?",
+        "answer": "It can include setup and configuration, monitoring, security configuration, operating-system patching, supported software maintenance, troubleshooting, and backup and recovery assistance. The exact scope is agreed with you."
+      },
+      {
+        "question": "2. Can CELEXSA assist with SFTP server setup?",
+        "answer": "Yes. Tell us about your requirements in the enquiry form and we will confirm how we can help."
+      }
+    ]
+  },
+  {
+    "category": "Monitoring & Maintenance",
+    "items": [
+      {
+        "question": "3. Can server resources be monitored?",
+        "answer": "Yes. Monitoring of services and critical resources such as CPU and RAM is available. Reports on hardware and resource usage can be discussed as part of your scope."
+      },
+      {
+        "question": "7. Can backup and recovery assistance be requested?",
+        "answer": "Yes. Backup arrangements and data recovery support can be discussed as part of your scope."
+      }
+    ]
+  },
+  {
+    "category": "Technical & OS",
+    "items": [
+      {
+        "question": "4. Can operating-system patches be managed?",
+        "answer": "Yes. Core operating-system updates and patch monitoring can be part of the agreed service."
+      },
+      {
+        "question": "5. Do you provide security configuration assistance?",
+        "answer": "Yes. This includes security settings, hardening and periodic security audits, agreed per customer."
+      },
+      {
+        "question": "6. Can you investigate hardware or network problems?",
+        "answer": "Yes. Our engineers can investigate hardware and network issues that affect your server environment."
+      },
+      {
+        "question": "8. Is application installation available?",
+        "answer": "Supported applications can be installed and configured. Tell us what you need and we will confirm."
+      }
+    ]
+  },
+  {
+    "category": "Services & Support",
+    "items": [
+      {
+        "question": "9. Are management services quoted separately?",
+        "answer": "Management services are scoped around your requirements and quoted separately. Submit the form and our team will get back to you."
+      },
+      {
+        "question": "10. How do I request server-management support?",
+        "answer": "Fill in the form on this page or message us on WhatsApp. Please do not send passwords or private keys."
+      }
+    ]
+  }
+]

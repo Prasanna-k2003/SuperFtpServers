@@ -1,0 +1,62 @@
+[
+  {
+    "category": "General",
+    "items": [
+      {
+        "question": "1. Can I migrate my existing SFTP files?",
+        "answer": "Usually yes. We review what you have, how much data there is and where it is today, then agree the migration plan with you."
+      },
+      {
+        "question": "10. How can I request a migration assessment?",
+        "answer": "Complete the migration enquiry form on this page or contact us through WhatsApp. Please do not share passwords, private keys or other confidential access details."
+      }
+    ]
+  },
+  {
+    "category": "Files & Access",
+    "items": [
+      {
+        "question": "2. Can existing user accounts be recreated?",
+        "answer": "User accounts can usually be recreated in the new environment. Share the number of users and how they connect, and we will confirm the requirements during the assessment."
+      },
+      {
+        "question": "3. Can folder permissions be migrated?",
+        "answer": "Folder structure and access rules can be planned and recreated. The assessment helps establish what is needed for your particular setup."
+      },
+      {
+        "question": "6. Can large datasets be migrated?",
+        "answer": "Large datasets can be considered during migration planning. Data size, file count and connection requirements influence the approach, so we confirm these details during the assessment."
+      },
+      {
+        "question": "7. Can custom domain settings be updated?",
+        "answer": "Where your setup uses a branded domain, the required changes can be planned as part of the migration. Tell us about your current domain and connection requirements in your enquiry."
+      }
+    ]
+  },
+  {
+    "category": "Migration Process",
+    "items": [
+      {
+        "question": "4. How is transferred data verified?",
+        "answer": "We check transferred files and folder structure against the agreed migration scope. The exact validation checks depend on your environment and are agreed in advance."
+      },
+      {
+        "question": "5. How long does an SFTP migration take?",
+        "answer": "The duration depends on the amount of data, number of users and your existing environment. A technical assessment is needed before we can provide a migration schedule."
+      }
+    ]
+  },
+  {
+    "category": "Scope & Pricing",
+    "items": [
+      {
+        "question": "8. Is SFTP migration included with a package?",
+        "answer": "Migration is assessed separately from the SFTP package. Contact our team with your requirements and we will explain the applicable scope."
+      },
+      {
+        "question": "9. How are migration charges determined?",
+        "answer": "Charges depend on the agreed scope, including data size, number of users and migration complexity. We confirm the quotation after reviewing your requirements."
+      }
+    ]
+  }
+]

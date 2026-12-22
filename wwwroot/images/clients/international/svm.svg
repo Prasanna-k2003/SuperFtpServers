@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 72">
+  <path d="M12 18h18l12 24 12-24h14L48 54H34z" fill="#B91C1C"/>
+  <path d="M12 46h20l8 8H12z" fill="#DC2626"/>
+  <text x="132" y="51" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="36" fill="#B91C1C" letter-spacing="1.5">SVM</text>
+</svg>

@@ -1,0 +1,71 @@
+@model SuperFTPServers.Models.FaqAccordionViewModel
+@{
+    var hasCategories = Model.Categories.Any(c => !string.IsNullOrWhiteSpace(c.Category));
+    var categoryPills = Model.CategoryOrder ?? Model.Categories
+        .Where(c => !string.IsNullOrWhiteSpace(c.Category))
+        .Select(c => c.Category)
+        .ToList();
+    var orderedItems = Model.Categories
+        .SelectMany(c => c.Items.Select(item => new { Category = c.Category, Item = item }))
+        .ToList();
+    var qIdx = 0;
+}
+<section class="py-5 @(Model.StripClass == "strip-light" ? "bg-light" : Model.StripClass)" id="@Model.Id">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">GOT QUESTIONS?</span>
+            <h2 class="section-title">@Model.Heading</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="section-subtitle">@Model.Description</p>
+            }
+        </div>
+
+        <!-- FAQ Search Input -->
+        <div class="faq-search-wrapper mb-4">
+            <i class="bi bi-search faq-search-icon"></i>
+            <input type="text" id="faqSearch" class="form-control form-control-lg faq-search-input"
+                   placeholder="@Model.SearchPlaceholder" />
+        </div>
+
+        @if (hasCategories && categoryPills.Count > 0)
+        {
+            <!-- FAQ Category Filter Pills -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button type="button" class="btn faq-cat-pill active rounded-pill" data-category="All">All FAQs</button>
+                @foreach (var cat in categoryPills)
+                {
+                    <button type="button" class="btn faq-cat-pill rounded-pill" data-category="@cat">@cat</button>
+                }
+            </div>
+        }
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="accordion accordion-scs" id="faqAccordion">
+                    @foreach (var entry in orderedItems)
+                    {
+                        qIdx++;
+                        var headingId = $"{Model.Id}-heading-{qIdx}";
+                        var collapseId = $"{Model.Id}-collapse-{qIdx}";
+                        <div class="accordion-item faq-item-entry" data-category="@entry.Category">
+                            <h3 class="accordion-header" id="@headingId">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#@collapseId" aria-expanded="false"
+                                        aria-controls="@collapseId">
+                                    @entry.Item.Question
+                                </button>
+                            </h3>
+                            <div id="@collapseId" class="accordion-collapse collapse" aria-labelledby="@headingId"
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    @entry.Item.Answer
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

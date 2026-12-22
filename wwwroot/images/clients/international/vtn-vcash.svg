@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 118">
+  <text x="58" y="60" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="56" fill="#F58220" letter-spacing="-2">V</text>
+  <text x="134" y="60" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="56" fill="#0095D9" letter-spacing="-2">TN</text>
+  <rect x="14" y="72" width="44" height="36" rx="4" fill="#F58220"/>
+  <rect x="58" y="72" width="128" height="36" rx="4" fill="#0095D9"/>
+  <text x="36" y="99" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="25" fill="#FFFFFF">V</text>
+  <text x="122" y="99" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" fill="#FFFFFF" letter-spacing="2">CASH</text>
+</svg>

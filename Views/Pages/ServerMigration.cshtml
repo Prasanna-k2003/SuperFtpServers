@@ -1,0 +1,765 @@
+@using SuperFTPServers.Models
+@inject SuperFTPServers.Services.ContentDataService DataService
+@{
+    ViewData["Title"] = "SFTP Server Migration Assessment | SuperFTPServers.com";
+    ViewData["MetaDescription"] = "Plan the migration of your existing SFTP environment with an assessment covering files, folders, users, permissions, connection settings and post-migration validation.";
+
+    var faqs = ViewBag.Faqs as List<FaqCategoryModel> ?? new List<FaqCategoryModel>();
+    var hasHeroImage = DataService.ImageExists("hero-migration.jpg");
+
+    var cta = new CtaStripViewModel
+    {
+        Heading = "Ready to Move Your SFTP Environment?",
+        Description = "Tell us about your current SFTP setup and where you want to move. Our team will review your requirements and help plan the migration assessment.",
+        FormAnchor = "#migration-enquiry",
+        WhatsAppUrl = "https://wa.me/917401666633?text=Hi%2C%20I%27m%20interested%20in%20migrating%20my%20existing%20SFTP%20environment.%20Please%20help%20me%20with%20a%20migration%20assessment.",
+        StripClass = "section-warm-white"
+    };
+
+    var enquiryForm = new EnquiryFormViewModel
+    {
+        FormId = "migration-enquiry",
+        SourceTag = "Server Migration",
+        Heading = "Request an SFTP Migration Assessment",
+        Description = "Tell us about your existing SFTP environment and what you need to move. Our team will review your details and discuss a suitable migration approach. Fields marked * are required.",
+        SubmitButtonText = "Submit Migration Enquiry",
+        CompanyRequired = false,
+        StripClass = "section-lavender"
+    };
+}
+
+<!-- HERO SECTION (UNCHANGED) -->
+<section class="hero-section" id="migration-hero">
+    <div class="container">
+        <div class="row align-items-start g-5">
+            <div class="col-lg-6">
+                <div class="hero-pill">
+                    <i class="bi bi-arrow-left-right"></i> SERVER MIGRATION
+                </div>
+                <h1 class="hero-title">
+                    Move Your SFTP Environment <span>With a Clear Migration Plan</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Moving important business files and user access requires careful planning. Our team can review your existing SFTP environment, assess your requirements and help plan the migration process.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#migration-enquiry" class="btn btn-primary-scs fs-6">
+                        <i class="bi bi-clipboard-data"></i> Request a Migration Assessment
+                    </a>
+                </div>
+
+                <div class="hero-trust-bar">
+                    <div class="hero-trust-item">
+                        <i class="bi bi-search text-success"></i> Migration Scope Review
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-folder-check text-info"></i> File and Folder Planning
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-person-lock text-warning"></i> Access and Permission Checks
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-check2-circle text-primary"></i> Post-Migration Validation
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-illustration-card">
+                    <div class="hero-illustration-img-wrap">
+                        @if (hasHeroImage)
+                        {
+                            <img src="~/images/hero-migration.jpg" asp-append-version="true"
+                                 alt="SFTP server migration planning and validation" class="hero-illustration-img" />
+                        }
+                        else
+                        {
+                            <div class="hero-svg-box" role="img" aria-label="SFTP server migration planning and validation">
+                                <svg viewBox="0 0 460 270" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+                                    <rect x="8" y="8" width="444" height="254" rx="12" fill="#171923" stroke="#A78BFA" stroke-width="1.5" />
+                                    <rect x="28" y="42" width="130" height="132" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                                    <path d="M68 74h18l5 6h20a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H68a3 3 0 0 1-3-3V77a3 3 0 0 1 3-3z" fill="#34364F" stroke="#A78BFA" stroke-width="1.6" />
+                                    <text x="93" y="138" text-anchor="middle" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Existing SFTP</text>
+                                    <text x="93" y="155" text-anchor="middle" fill="#A78BFA" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Files &amp; Users</text>
+
+                                    <line x1="164" y1="108" x2="294" y2="108" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 5" />
+                                    <polygon points="290,102 300,108 290,114" fill="#A78BFA" />
+                                    <circle cx="230" cy="108" r="26" fill="#34364F" stroke="#A78BFA" stroke-width="2" />
+                                    <polyline points="220,108 227,115 241,101" stroke="#F7F7FC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <text x="230" y="153" text-anchor="middle" fill="#A78BFA" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">VALIDATED MOVE</text>
+
+                                    <rect x="300" y="42" width="130" height="132" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                                    <rect x="322" y="68" width="86" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="334" cy="79" r="3" fill="#A78BFA" />
+                                    <line x1="344" y1="79" x2="396" y2="79" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                                    <rect x="322" y="98" width="86" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="334" cy="109" r="3" fill="#A78BFA" />
+                                    <line x1="344" y1="109" x2="396" y2="109" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                                    <text x="365" y="144" text-anchor="middle" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">New SFTP</text>
+                                    <text x="365" y="160" text-anchor="middle" fill="#A78BFA" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Access Verified</text>
+
+                                    <rect x="28" y="198" width="404" height="44" rx="10" fill="#34364F" stroke="#A78BFA" />
+                                    <circle cx="50" cy="220" r="5" fill="#A78BFA" />
+                                    <text x="64" y="224" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Permissions &amp; Folders</text>
+                                    <rect x="215" y="208" width="1" height="24" fill="#A78BFA" />
+                                    <text x="233" y="224" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="500">Post-Migration Checks</text>
+                                </svg>
+                            </div>
+                        }
+                    </div>
+                    <div class="hero-illustration-footer">
+                        <span class="small fw-semibold text-dark"><i class="bi bi-shield-check text-success me-1"></i> Assessment-First Planning</span>
+                        <span class="small fw-semibold text-dark"><i class="bi bi-check2-all text-primary me-1"></i> Destination Access Testing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 1. PLANNED SFTP TRANSITION -->
+<section class="py-5 section-lavender" id="why-risk-free">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="section-tag">PLANNED SFTP TRANSITION</span>
+                <h2 class="section-title text-start">Why Moving Your SFTP Environment Needs Careful Planning</h2>
+                <p class="fs-5 text-secondary mb-3">
+                    Moving an existing SFTP environment involves more than transferring files. Important business data, folder structures, user accounts, access permissions and connection settings all need to be considered before a migration begins.
+                </p>
+                <p class="text-secondary mb-4">
+                    Our approach starts with reviewing your current environment, understanding what needs to move and agreeing on the work involved. The migration plan considers file transfer, user access, destination configuration and validation before the agreed changeover is completed.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#migration-enquiry" class="btn btn-primary-scs">
+                        <span>Request a Migration Assessment</span> <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#what-we-migrate" class="btn btn-outline-scs">
+                        What We Can Migrate
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="bg-light p-4 p-lg-5 rounded-4 border shadow-sm">
+                    <h5 class="fw-bold mb-4 text-dark">
+                        <i class="bi bi-shield-check text-primary me-2"></i>Our 4 Migration Safeguards
+                    </h5>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-search text-primary fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">1. Migration Scope Review</strong>
+                                <span class="text-secondary small">We review your existing SFTP environment, storage requirements, user accounts and migration requirements before planning the move.</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-folder-check text-success fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">2. File &amp; Folder Planning</strong>
+                                <span class="text-secondary small">We identify the agreed files and folders to be transferred and review the existing directory structure.</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-person-lock text-info fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">3. Access &amp; Permission Checks</strong>
+                                <span class="text-secondary small">We review user accounts, folder permissions and connection requirements to plan the destination environment.</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-check2-circle text-warning fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">4. Post-Migration Validation</strong>
+                                <span class="text-secondary small">Transferred files, folder structure and destination access are checked against the agreed migration requirements.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SUPPORTED WORKLOADS -->
+<section class="py-5 section-lavender" id="what-we-migrate">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">SUPPORTED WORKLOADS</span>
+            <h2 class="section-title">What We Can Migrate</h2>
+            <p class="section-subtitle">
+                Our migration assessment covers the essential components of your existing SFTP environment, helping us understand the data, users and access requirements involved in the move.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon"><i class="bi bi-folder2-open"></i></div>
+                    <h3>Existing SFTP Files &amp; Folders</h3>
+                    <p>Identify business files and folder structures for transfer to the destination SFTP environment.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon"><i class="bi bi-hdd-stack"></i></div>
+                    <h3>Storage Requirements</h3>
+                    <p>Estimate the data volume and storage capacity needed for the migration.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon"><i class="bi bi-people"></i></div>
+                    <h3>SFTP User Accounts</h3>
+                    <p>Identify SFTP accounts and users who need access in the destination environment.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon"><i class="bi bi-folder-symlink"></i></div>
+                    <h3>Folder Structures &amp; Permissions</h3>
+                    <p>Review folder organisation and permissions before configuring the new environment.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon"><i class="bi bi-plug"></i></div>
+                    <h3>SFTP Connection Configuration</h3>
+                    <p>Review connection settings and client requirements for existing SFTP access.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon"><i class="bi bi-globe"></i></div>
+                    <h3>Dedicated IP &amp; Domain Requirements</h3>
+                    <p>Check dedicated IP or domain dependencies and plan the required connection changes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom information strip -->
+        <div class="bg-white border rounded-4 p-4 mt-4 shadow-sm d-flex align-items-start gap-3">
+            <i class="bi bi-shield-check text-success fs-3 flex-shrink-0"></i>
+            <div>
+                <h5 class="fw-bold mb-1 text-dark">File Integrity &amp; Destination Access Validation</h5>
+                <p class="text-secondary small mb-0">
+                    Agree on the checks needed to review transferred files, folder structures, permissions and destination SFTP access before completing the migration.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. VERSATILE EXPERTISE -->
+<section class="py-5 section-warm-white" id="migration-types">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">VERSATILE EXPERTISE</span>
+            <h2 class="section-title">SFTP Migration Scenarios We Can Assess</h2>
+            <p class="section-subtitle">
+                Whether you are moving from another provider or reorganising an existing SFTP environment, our team can review your current setup and identify the requirements for the migration.
+            </p>
+        </div>
+
+        <div class="scs-table-wrapper">
+            <div class="table-responsive">
+                <table class="table scs-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 36%;">Type of Migration</th>
+                            <th style="width: 64%;">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Existing SFTP provider to SuperFTPServers</td>
+                            <td>Review your current provider, stored files, user accounts, folder permissions and connection requirements.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Existing SFTP server to a new SFTP environment</td>
+                            <td>Assess the source environment, destination requirements, data volume and configuration requirements.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Multi-user SFTP environment migration</td>
+                            <td>Review multiple user accounts, access arrangements and folder permissions before planning the move.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Large file collections and datasets</td>
+                            <td>Assess the total data size, number of files and transfer requirements to determine the migration approach.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Existing folder structure and permission migration</td>
+                            <td>Review directory organisation and access rules to plan their recreation in the destination environment.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Dedicated IP or branded domain dependencies</td>
+                            <td>Identify existing connection dependencies and plan the required address or domain-related changes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0 px-2">
+                <em>Note: These are migration scenarios for assessment, not fixed migration packages. Final feasibility, scope and schedule depend on the existing environment and agreed requirements.</em>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 4. STEP-BY-STEP EXECUTION (3x2 grid) -->
+<section class="py-5 section-warm-white" id="migration-process">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">STEP-BY-STEP EXECUTION</span>
+            <h2 class="section-title">How Our SFTP Migration Process Works</h2>
+            <p class="section-subtitle">
+                A structured process to assess your existing environment, plan the transfer, validate the destination and complete the agreed migration.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon fw-bold">1</div>
+                    <h3>SFTP Environment Assessment</h3>
+                    <p>We assess your SFTP setup, data volume, users, permissions and connection needs.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon fw-bold">2</div>
+                    <h3>Migration Planning</h3>
+                    <p>We identify files, folders and access needs, then agree on the migration scope and schedule.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon fw-bold">3</div>
+                    <h3>Destination Preparation</h3>
+                    <p>We configure the destination SFTP environment, user accounts, folders and permissions.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon fw-bold">4</div>
+                    <h3>Agreed File Transfer</h3>
+                    <p>We transfer the agreed files and data to the destination SFTP environment.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon fw-bold">5</div>
+                    <h3>Validation &amp; Access Testing</h3>
+                    <p>We verify transferred files, folder structures, permissions and destination access.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="benefit-card h-100">
+                    <div class="benefit-icon fw-bold">6</div>
+                    <h3>Completion &amp; Approval</h3>
+                    <p>We complete the changeover after validation and your approval.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. OUR GUARANTEES -->
+<section class="py-5 section-lavender" id="migration-needs-promises">
+    <div class="container py-4">
+        <div class="section-header text-center mb-4">
+            <span class="section-tag">OUR GUARANTEES</span>
+            <h2 class="section-title">Our SFTP Migration Commitments</h2>
+            <p class="section-subtitle mx-auto" style="max-width: 720px;">
+                Your business files and access requirements matter. We follow an agreed migration process covering preparation, file transfer, validation and completion, so you understand what is being moved and how it will be checked.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 border rounded-4 bg-light h-100 shadow-sm text-center">
+                    <i class="bi bi-clipboard-check text-success fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold mb-2 text-dark">1. Clearly Defined Migration Scope</h5>
+                    <p class="small text-secondary mb-0">We review your existing SFTP environment and agree which files, folders, users and configurations are included before migration begins.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 border rounded-4 bg-light h-100 shadow-sm text-center">
+                    <i class="bi bi-folder2-open text-info fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold mb-2 text-dark">2. Existing Data Reviewed</h5>
+                    <p class="small text-secondary mb-0">We identify the agreed files and directory structures to be transferred and consider the data requirements during migration planning.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 border rounded-4 bg-light h-100 shadow-sm text-center">
+                    <i class="bi bi-person-lock text-primary fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold mb-2 text-dark">3. User &amp; Permission Checks</h5>
+                    <p class="small text-secondary mb-0">Existing SFTP accounts, folder organisation and access permissions are reviewed for the destination configuration.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 border rounded-4 bg-light h-100 shadow-sm text-center">
+                    <i class="bi bi-file-earmark-check text-warning fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold mb-2 text-dark">4. File Transfer Validation</h5>
+                    <p class="small text-secondary mb-0">Transferred files and folder structures are checked against the agreed migration requirements.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 border rounded-4 bg-light h-100 shadow-sm text-center">
+                    <i class="bi bi-calendar-check text-primary fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold mb-2 text-dark">5. Planned Changeover</h5>
+                    <p class="small text-secondary mb-0">The changeover is coordinated according to the agreed schedule, following the required destination access checks and testing.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 border rounded-4 bg-light h-100 shadow-sm text-center">
+                    <i class="bi bi-patch-check-fill text-success fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold mb-2 text-dark">6. Completion &amp; Approval</h5>
+                    <p class="small text-secondary mb-0">The agreed migration checks are completed and the changeover is finalised after testing and approval.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom assurance strip -->
+        <div class="mt-4 p-3 bg-white rounded-pill border shadow-sm text-center d-flex flex-wrap align-items-center justify-content-center gap-3 gap-md-4 text-secondary small fw-semibold">
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i> Agreed migration scope.</span>
+            <span><i class="bi bi-shield-lock-fill text-primary me-1"></i> Access &amp; permission checks.</span>
+            <span><i class="bi bi-patch-check-fill text-info me-1"></i> Validation before completion.</span>
+        </div>
+    </div>
+</section>
+
+<!-- 6. QUOTE-BASED PRICING + OUR COMMITMENT (ONE SINGLE LARGE ROUNDED SECTION) -->
+<section class="py-5 section-lavender" id="migration-pricing">
+    <div class="container py-4">
+        <div class="section-header text-center mb-4">
+            <span class="section-tag">QUOTE-BASED PRICING</span>
+            <h2 class="section-title">Your SFTP Migration, Quoted to Your Exact Scope</h2>
+            <p class="section-subtitle mx-auto" style="max-width: 760px;">
+                Every SFTP environment is different. The migration quotation depends on what needs to be transferred, the number of users, the existing configuration and the validation required. Share your requirements so our team can assess the migration scope and prepare an appropriate quotation.
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 p-lg-5 bg-white">
+            <!-- Three Sliding Tabs -->
+            <div class="d-flex justify-content-center mb-4">
+                <ul class="nav comparison-tabs-nav" id="migrationPricingTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="quote-calc-tab" data-bs-toggle="pill"
+                                data-bs-target="#tab-quote-calc" type="button" role="tab"
+                                aria-controls="tab-quote-calc" aria-selected="true">
+                            <i class="bi bi-sliders text-primary"></i> How Your Quote Is Calculated
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="typical-scopes-tab" data-bs-toggle="pill"
+                                data-bs-target="#tab-typical-scopes" type="button" role="tab"
+                                aria-controls="tab-typical-scopes" aria-selected="false">
+                            <i class="bi bi-layers text-primary"></i> Typical Migration Scopes
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="what-we-need-tab" data-bs-toggle="pill"
+                                data-bs-target="#tab-what-we-need" type="button" role="tab"
+                                aria-controls="tab-what-we-need" aria-selected="false">
+                            <i class="bi bi-list-check text-primary"></i> What We Need From You
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Selected Tab Table Content -->
+            <div class="tab-content mb-4" id="migrationPricingTabsContent">
+                <!-- TAB 1: HOW YOUR QUOTE IS CALCULATED -->
+                <div class="tab-pane fade show active" id="tab-quote-calc" role="tabpanel" aria-labelledby="quote-calc-tab">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill">TRANSPARENT FACTORS</span>
+                        <h3 class="fw-bold mb-0 text-dark">How Your Quote Is Calculated</h3>
+                    </div>
+                    <p class="text-secondary mb-4">
+                        The quotation is based on the size and complexity of your existing SFTP environment and the work required to complete the agreed migration.
+                    </p>
+                    <div class="scs-table-wrapper">
+                        <div class="table-responsive">
+                            <table class="table scs-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 28%;">What We Look At</th>
+                                        <th style="width: 36%;">What It Means for Your Move</th>
+                                        <th style="width: 36%;">How It Affects the Quote</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">Data size and file count</td>
+                                        <td>Approximate storage occupied and number of files to transfer.</td>
+                                        <td>Larger data volumes or file collections may require additional transfer and validation work.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Current SFTP environment</td>
+                                        <td>Your existing provider, server setup and source environment.</td>
+                                        <td>Different source configurations may require different preparation and assessment.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Number of SFTP users</td>
+                                        <td>Number of existing user accounts that need to be reviewed and configured.</td>
+                                        <td>More accounts and access arrangements may increase configuration and testing work.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Folder structure and permissions</td>
+                                        <td>Existing directory organisation and user access rules.</td>
+                                        <td>Complex folder structures or permission arrangements require additional planning and verification.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Connection configuration</td>
+                                        <td>Connection settings and the clients or systems that access the existing SFTP environment.</td>
+                                        <td>Additional connection dependencies may require coordination and testing.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Dedicated IP and domain requirements</td>
+                                        <td>Whether users or connected systems depend on a particular IP address or branded domain.</td>
+                                        <td>Required connection changes may add coordination and configuration work.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Validation requirements</td>
+                                        <td>File, folder, permission and destination access checks required before completion.</td>
+                                        <td>The agreed validation scope affects the work required for the migration.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Preferred migration schedule</td>
+                                        <td>Your preferred date and timing for the planned changeover.</td>
+                                        <td>Scheduling and coordination requirements are considered when preparing the quotation.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: TYPICAL MIGRATION SCOPES -->
+                <div class="tab-pane fade" id="tab-typical-scopes" role="tabpanel" aria-labelledby="typical-scopes-tab">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill">SCOPE EXAMPLES</span>
+                        <h3 class="fw-bold mb-0 text-dark">Typical SFTP Migration Scopes</h3>
+                    </div>
+                    <p class="text-secondary mb-4">
+                        These examples help explain how different SFTP environments may involve different levels of migration planning. They are illustrative only, not published packages or fixed data limits.
+                    </p>
+                    <div class="scs-table-wrapper">
+                        <div class="table-responsive">
+                            <table class="table scs-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 22%;">Scope Aspect</th>
+                                        <th style="width: 26%;">Straightforward SFTP Move</th>
+                                        <th style="width: 26%;" class="highlight-col">Multi-User SFTP Environment</th>
+                                        <th style="width: 26%;">Large or Complex SFTP Move</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">Typical situation</td>
+                                        <td>One existing SFTP environment with straightforward requirements.</td>
+                                        <td class="highlight-col">An environment with multiple users, folders and access arrangements.</td>
+                                        <td>A larger environment with substantial data, complex folders or multiple dependencies.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Data and files</td>
+                                        <td>An identified collection of files and folders.</td>
+                                        <td class="highlight-col">Multiple file collections and directory structures.</td>
+                                        <td>Large file volumes or extensive directory structures.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">User accounts</td>
+                                        <td>A straightforward account configuration.</td>
+                                        <td class="highlight-col">Multiple user accounts and different access permissions.</td>
+                                        <td>Complex user structures and access dependencies.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Folder organisation</td>
+                                        <td>Existing folders reviewed for transfer.</td>
+                                        <td class="highlight-col">Multiple folder groups and permission arrangements.</td>
+                                        <td>Extensive folder structures requiring detailed review.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Connection requirements</td>
+                                        <td>Existing SFTP connection details reviewed.</td>
+                                        <td class="highlight-col">Multiple user or system connection requirements.</td>
+                                        <td>Multiple connections, IP dependencies or domain-related requirements.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Validation</td>
+                                        <td>Agreed file, folder and access checks.</td>
+                                        <td class="highlight-col">File, folder, user and permission validation.</td>
+                                        <td>More extensive validation based on the agreed migration scope.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">How it is quoted</td>
+                                        <td>Based on the assessed scope.</td>
+                                        <td class="highlight-col fw-bold text-primary">Based on the assessed scope.</td>
+                                        <td>Tailored quotation after technical assessment.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: WHAT WE NEED FROM YOU -->
+                <div class="tab-pane fade" id="tab-what-we-need" role="tabpanel" aria-labelledby="what-we-need-tab">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill">MIGRATION PREPARATION</span>
+                        <h3 class="fw-bold mb-0 text-dark">What We Need From You to Provide a Quote</h3>
+                    </div>
+                    <p class="text-secondary mb-4">
+                        Providing these details helps our team understand your current SFTP setup and assess the migration requirements.
+                    </p>
+                    <div class="scs-table-wrapper mb-3">
+                        <div class="table-responsive">
+                            <table class="table scs-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 28%;">What We Need</th>
+                                        <th style="width: 36%;">Details</th>
+                                        <th style="width: 36%;">Why We Ask</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">Current SFTP provider or environment</td>
+                                        <td>Tell us where your existing SFTP environment is currently running.</td>
+                                        <td>To understand the source environment and its configuration.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Approximate data size and file count</td>
+                                        <td>Provide the estimated total data size and number of files to transfer.</td>
+                                        <td>To assess the volume of data and transfer work involved.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Number of SFTP users</td>
+                                        <td>Share the approximate number of existing user accounts.</td>
+                                        <td>To understand account configuration and access requirements.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Folder structure and permissions</td>
+                                        <td>Describe how your folders are organised and whether different users have different permissions.</td>
+                                        <td>To plan the destination directory structure and access rules.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Connection configuration</td>
+                                        <td>Share the connection application, hostname or IP dependencies and other non-secret connection requirements.</td>
+                                        <td>To identify systems and users that may need connection changes.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Dedicated IP or domain requirements</td>
+                                        <td>Let us know whether your current setup uses a dedicated IP or branded domain.</td>
+                                        <td>To identify address or domain-related dependencies.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Existing transfer dependencies</td>
+                                        <td>Tell us about connected systems, partners or scheduled transfers that rely on your current SFTP environment.</td>
+                                        <td>To understand which connections need to be considered during planning.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Preferred migration date</td>
+                                        <td>Provide your preferred migration date or time window.</td>
+                                        <td>To discuss scheduling and coordination.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Additional migration requirements</td>
+                                        <td>Share any special requirements or concerns about your existing environment.</td>
+                                        <td>To make the assessment and quotation more accurate.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mb-0 d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-exclamation flex-shrink-0"></i>
+                        <span><strong>Security note:</strong> Do not submit passwords, private keys or confidential login credentials through the public enquiry form.</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- OUR COMMITMENT — INCLUDED WITH EVERY MIGRATION (INSIDE SAME OUTER CONTAINER) -->
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill">OUR COMMITMENT</span>
+                        <h3 class="fw-bold mb-0 text-dark">Included With Every Migration</h3>
+                    </div>
+                    <p class="text-secondary mb-4">Every agreed migration follows a defined assessment, planning, transfer and validation process.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Review of your existing SFTP environment and migration requirements.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Identification of the agreed files, folders and data to be transferred.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Review of user accounts, folder structures and access permissions.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Agreement on migration scope, responsibilities and planned schedule.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Validation of transferred files, folders and destination access against the agreed scope.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Completion of the agreed changeover after testing and approval.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="p-4 bg-light rounded-4 border text-center">
+                        <h5 class="fw-bold mb-2 text-dark">Ready to Move?</h5>
+                        <p class="text-secondary small mb-3">
+                            Share your current SFTP environment and migration requirements. Our team will review the scope and discuss the next steps with you.
+                        </p>
+                        <a href="#migration-enquiry" class="btn btn-primary-scs w-100 py-3 fw-bold rounded-pill shadow-sm justify-content-center">
+                            <i class="bi bi-send-fill me-1"></i> Request a Migration Assessment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. FREQUENTLY ASKED QUESTIONS -->
+@await Html.PartialAsync("_FaqAccordion", new FaqAccordionViewModel
+{
+    Id = "migration-faq",
+    Heading = "Frequently Asked Questions",
+    Description = "Answers to common questions about SFTP migration, file transfers, user access and the migration process.",
+    SearchPlaceholder = "Search migration FAQs (e.g., files, users, permissions, schedule)...",
+    StripClass = "section-warm-white",
+    Categories = faqs,
+    CategoryOrder = new List<string> { "General", "Files & Access", "Migration Process", "Scope & Pricing" }
+})
+
+<!-- 7. CLOSING CTA STRIP -->
+@await Html.PartialAsync("_CtaStrip", cta)
+
+<!-- 8. MIGRATION ENQUIRY FORM -->
+@await Html.PartialAsync("_EnquiryForm", enquiryForm)

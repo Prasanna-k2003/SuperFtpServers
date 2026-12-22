@@ -1,0 +1,778 @@
+@using SuperFTPServers.Models
+@inject SuperFTPServers.Services.ContentDataService DataService
+@{
+    ViewData["Title"] = "SFTP Server Management Services | SuperFTPServers.com";
+    ViewData["MetaDescription"] = "Server management support for your SFTP environment, including monitoring, security configuration, maintenance and technical assistance.";
+
+    var faqs = ViewBag.Faqs as List<FaqCategoryModel> ?? new List<FaqCategoryModel>();
+    var hasHeroImage = DataService.ImageExists("hero-management.jpg");
+
+    var cta = new CtaStripViewModel
+    {
+        Heading = "Need Help Managing Your SFTP Server?",
+        Description = "Tell us about your server environment and the technical assistance you require. Our team will review your request.",
+        FormAnchor = "#management-enquiry",
+        WhatsAppUrl = "https://wa.me/917401666633?text=Hi%2C%20I%20need%20assistance%20with%20managing%20my%20SFTP%20server%20environment.%20Please%20share%20the%20available%20services.",
+        StripClass = "section-warm-white"
+    };
+
+    var enquiryForm = new EnquiryFormViewModel
+    {
+        FormId = "management-enquiry",
+        SourceTag = "Server Management",
+        Heading = "Talk to Our Server Management Team",
+        Description = "Tell us about your SFTP server environment and the management assistance you require. Our team will review your requirements and discuss the appropriate service scope.",
+        SubmitButtonText = "Request Management Assistance",
+        CompanyRequired = false,
+        StripClass = "section-warm-white"
+    };
+}
+
+<!-- 1. HERO SECTION (UNCHANGED) -->
+<section class="hero-section" id="management-hero">
+    <div class="container">
+        <div class="row align-items-start g-5">
+            <div class="col-lg-6">
+                <div class="hero-pill">
+                    <i class="bi bi-gear-wide-connected"></i> SERVER MANAGEMENT
+                </div>
+                <h1 class="hero-title">
+                    Your Server, Looked After by <span>Experienced Engineers</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Managing a server takes continuous technical attention. CELEXSA provides support for server configuration, monitoring, maintenance, security and supported technical issues so your business can focus on its file-transfer operations.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#management-enquiry" class="btn btn-primary-scs fs-6">
+                        <i class="bi bi-clipboard-check"></i> Get a Management Plan
+                    </a>
+                </div>
+
+                <div class="hero-trust-bar">
+                    <div class="hero-trust-item">
+                        <i class="bi bi-activity text-success"></i> Server Monitoring
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-bar-chart-line text-info"></i> Resource-Usage Reports
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-shield-check text-warning"></i> Security Configuration
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-tools text-primary"></i> Maintenance Assistance
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-datacenter-wrapper">
+                    <div class="hero-datacenter-card">
+                        @if (hasHeroImage)
+                        {
+                            <img src="~/images/hero-management.jpg" asp-append-version="true"
+                                 alt="Server management and monitoring by experienced engineers" class="hero-datacenter-img" />
+                        }
+                        else
+                        {
+                            <div class="hero-svg-box" role="img" aria-label="Server management and monitoring by experienced engineers">
+                                <svg viewBox="0 0 460 270" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+                                    <rect x="8" y="8" width="444" height="254" rx="12" fill="#171923" stroke="#A78BFA" stroke-width="1.5" />
+                                    <rect x="28" y="34" width="192" height="148" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                                    <rect x="44" y="52" width="160" height="30" rx="6" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="60" cy="67" r="4" fill="#A78BFA" />
+                                    <text x="74" y="71" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Service Health</text>
+                                    <rect x="44" y="92" width="160" height="30" rx="6" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="60" cy="107" r="4" fill="#A78BFA" />
+                                    <text x="74" y="111" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">OS Patching</text>
+                                    <rect x="44" y="132" width="160" height="30" rx="6" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="60" cy="147" r="4" fill="#A78BFA" />
+                                    <text x="74" y="151" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Security Hardening</text>
+
+                                    <rect x="240" y="34" width="192" height="148" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                                    <polyline points="258,118 282,118 296,86 312,134 328,102 344,118 370,118" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle cx="396" cy="86" r="18" fill="#34364F" stroke="#A78BFA" stroke-width="1.8" />
+                                    <path d="M396 77l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9v-5l7-3z" fill="#A78BFA" />
+                                    <text x="336" y="160" text-anchor="middle" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Resource Monitoring</text>
+
+                                    <rect x="28" y="198" width="404" height="44" rx="10" fill="#34364F" stroke="#A78BFA" />
+                                    <circle cx="50" cy="220" r="5" fill="#A78BFA" />
+                                    <text x="64" y="224" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Agreed Scope &amp; Audits</text>
+                                    <rect x="215" y="208" width="1" height="24" fill="#A78BFA" />
+                                    <text x="233" y="224" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="500">Log &amp; Backup Assistance</text>
+                                </svg>
+                            </div>
+                        }
+
+                        <div class="hero-datacenter-top-pill">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="server-status-dot"></span>
+                                <span class="fw-semibold">SFTP Server Management</span>
+                            </div>
+                            <span class="badge-stat">
+                                <i class="bi bi-shield-check text-success me-1"></i> Scoped Per Customer
+                            </span>
+                        </div>
+
+                        <div class="hero-banner-stepper">
+                            <div class="stepper-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="stepper-tag">How It Works</span>
+                                    <span class="stepper-heading">Get Management Support in Three Steps</span>
+                                </div>
+                            </div>
+
+                            <div class="stepper-items-grid">
+                                <a href="#management-enquiry" class="stepper-step-item">
+                                    <span class="stepper-step-num">1</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Tell Us About Your Server</span>
+                                        <span class="stepper-step-desc">Environment &amp; help needed</span>
+                                    </div>
+                                </a>
+                                <a href="#support-levels" class="stepper-step-item">
+                                    <span class="stepper-step-num">2</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Review and Agree the Scope</span>
+                                        <span class="stepper-step-desc">Confirm coverage</span>
+                                    </div>
+                                </a>
+                                <a href="#responsibilities" class="stepper-step-item">
+                                    <span class="stepper-step-num">3</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Get Management Assistance</span>
+                                        <span class="stepper-step-desc">Engineers carry out tasks</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. PEACE OF MIND (Two-Column Information Strip) -->
+<section class="py-5 section-lavender" id="what-is-it">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="section-tag">PEACE OF MIND</span>
+                <h2 class="section-title text-start">Your SFTP Server, Managed Around Your Business Needs</h2>
+                <p class="fs-5 text-secondary mb-3">
+                    Running a business SFTP environment involves more than transferring files securely. Server configuration, user access, resource monitoring, security maintenance and technical troubleshooting all need attention.
+                </p>
+                <p class="text-secondary mb-4">
+                    SuperFTPServers, powered by CELEXSA Technologies, provides server-management assistance to help businesses maintain their SFTP environments. From monitoring important server resources to security reviews and technical maintenance, the work can be agreed according to your requirements.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#support-levels" class="btn btn-primary-scs">
+                        <span>View Support Levels</span> <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#management-enquiry" class="btn btn-outline-scs">
+                        Request Management Assistance
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="bg-light p-4 p-lg-5 rounded-4 border shadow-sm">
+                    <h5 class="fw-bold mb-4 text-dark">
+                        <i class="bi bi-check2-all text-primary me-2"></i>With SuperFTPServers Management Assistance
+                    </h5>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-sliders text-primary fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">SFTP Server Administration</strong>
+                                <span class="text-secondary small">Assistance with server setup, SFTP configuration, user accounts and access permissions.</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-activity text-success fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">Resource Monitoring</strong>
+                                <span class="text-secondary small">Monitoring of agreed services and critical resources such as CPU and RAM.</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-shield-lock text-info fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">Security &amp; Maintenance</strong>
+                                <span class="text-secondary small">Assistance with security audits, operating-system hardening and patch monitoring.</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-wrench-adjustable text-warning fs-4"></i>
+                            <div>
+                                <strong class="d-block text-dark">Technical Issue Investigation</strong>
+                                <span class="text-secondary small">Support with supported software issues, log analysis and hardware or network investigations.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. COMPREHENSIVE CARE (8 Feature Cards, 4 per row) -->
+<section class="py-5 section-lavender" id="responsibilities">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">COMPREHENSIVE CARE</span>
+            <h2 class="section-title">What We Take Care Of</h2>
+            <p class="section-subtitle">
+                From initial SFTP configuration to ongoing server maintenance, our management assistance covers important areas of your file-transfer environment.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-sliders"></i>
+                    <h5>Server Setup &amp; Configuration</h5>
+                    <p>Set up your SFTP server, core settings and firewall rules to match your requirements.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-people"></i>
+                    <h5>SFTP User &amp; Access Management</h5>
+                    <p>Create SFTP users, configure accounts and manage the required access permissions.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-activity"></i>
+                    <h5>Server Monitoring &amp; Health Checks</h5>
+                    <p>Monitor agreed server services and key resources, including CPU and RAM.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <h5>Resource Reports &amp; Performance Review</h5>
+                    <p>Review hardware and resource usage to understand server performance.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <h5>OS Updates &amp; Patch Monitoring</h5>
+                    <p>Monitor operating-system patches and update supported software and applications.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-shield-check"></i>
+                    <h5>Security Audits &amp; Hardening</h5>
+                    <p>Review security settings, harden the operating system and perform requested malware scans.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <h5>Software Maintenance &amp; Log Analysis</h5>
+                    <p>Troubleshoot supported software, apply updates and review server logs.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="included-feature-card h-100">
+                    <i class="bi bi-database-check"></i>
+                    <h5>Backup, Recovery &amp; Technical Assistance</h5>
+                    <p>Get support with backups, recovery, hardware issues and network troubleshooting.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. TIERED SUPPORT OPTIONS (3-Column Comparison Table) -->
+<section class="py-5 section-warm-white" id="support-levels">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">TIERED SUPPORT OPTIONS</span>
+            <h2 class="section-title">Choose the Level of Support</h2>
+            <p class="section-subtitle">
+                Flexible SFTP management assistance designed for businesses with different server administration, monitoring, maintenance and security requirements.
+            </p>
+        </div>
+
+        <div class="scs-table-wrapper mb-4">
+            <div class="table-responsive">
+                <table class="table scs-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 28%;">Features</th>
+                            <th style="width: 24%;" class="text-center">Essential</th>
+                            <th style="width: 24%;" class="text-center highlight-col">Business</th>
+                            <th style="width: 24%;" class="text-center">Complete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Primary Focus</td>
+                            <td class="text-center">SFTP Setup &amp; Access</td>
+                            <td class="text-center highlight-col fw-bold text-primary">Monitoring &amp; Maintenance</td>
+                            <td class="text-center">Security &amp; Technical Assistance</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Initial SFTP Server Setup</td>
+                            <td class="text-center">Core Focus</td>
+                            <td class="text-center highlight-col">Available by Agreement</td>
+                            <td class="text-center">Available by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP Service Configuration</td>
+                            <td class="text-center">Core Focus</td>
+                            <td class="text-center highlight-col">Agreed Scope</td>
+                            <td class="text-center">Agreed Scope</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">User Account Configuration</td>
+                            <td class="text-center">Core Focus</td>
+                            <td class="text-center highlight-col">Agreed Scope</td>
+                            <td class="text-center">Agreed Scope</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Folder Access &amp; Permissions</td>
+                            <td class="text-center">Core Focus</td>
+                            <td class="text-center highlight-col">Agreed Scope</td>
+                            <td class="text-center">Agreed Scope</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Firewall Configuration</td>
+                            <td class="text-center">Basic Assistance</td>
+                            <td class="text-center highlight-col">Agreed Scope</td>
+                            <td class="text-center">Security Support Scope</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP Service Monitoring</td>
+                            <td class="text-center">On Request</td>
+                            <td class="text-center highlight-col fw-bold text-primary">Core Focus</td>
+                            <td class="text-center">Expanded Scope by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Server Health Checks</td>
+                            <td class="text-center">On Request</td>
+                            <td class="text-center highlight-col">Agreed Scope</td>
+                            <td class="text-center">Expanded Scope by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">CPU &amp; RAM Monitoring</td>
+                            <td class="text-center">On Request</td>
+                            <td class="text-center highlight-col">Available by Agreement</td>
+                            <td class="text-center">Available by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Storage Utilisation Review</td>
+                            <td class="text-center">On Request</td>
+                            <td class="text-center highlight-col">Available by Agreement</td>
+                            <td class="text-center">Available by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Resource Usage Reports</td>
+                            <td class="text-center">By Request</td>
+                            <td class="text-center highlight-col fw-bold text-primary">Core Focus</td>
+                            <td class="text-center">Expanded Scope by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">OS Patch Monitoring</td>
+                            <td class="text-center">By Request</td>
+                            <td class="text-center highlight-col fw-bold text-primary">Core Focus</td>
+                            <td class="text-center">Expanded Scope by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Supported Software Updates</td>
+                            <td class="text-center">By Request</td>
+                            <td class="text-center highlight-col">Available by Agreement</td>
+                            <td class="text-center">Available by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Security Audits</td>
+                            <td class="text-center">Additional Scope</td>
+                            <td class="text-center highlight-col">By Agreement</td>
+                            <td class="text-center fw-bold">Core Focus</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">OS Hardening</td>
+                            <td class="text-center">Additional Scope</td>
+                            <td class="text-center highlight-col">By Agreement</td>
+                            <td class="text-center fw-bold">Core Focus</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Antivirus &amp; Malware Scans</td>
+                            <td class="text-center">On Request</td>
+                            <td class="text-center highlight-col">On Request</td>
+                            <td class="text-center">On Request</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Server Log Analysis</td>
+                            <td class="text-center">By Request</td>
+                            <td class="text-center highlight-col">Available by Agreement</td>
+                            <td class="text-center">Expanded Scope by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Hardware &amp; Network Investigation</td>
+                            <td class="text-center">Additional Scope</td>
+                            <td class="text-center highlight-col">By Agreement</td>
+                            <td class="text-center">Available by Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Backup &amp; Recovery Assistance</td>
+                            <td class="text-center">Discuss Separately</td>
+                            <td class="text-center highlight-col">Discuss Separately</td>
+                            <td class="text-center">Discuss Separately</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Weekend Monitoring</td>
+                            <td class="text-center">By Separate Agreement</td>
+                            <td class="text-center highlight-col">By Separate Agreement</td>
+                            <td class="text-center">By Separate Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Holiday Monitoring</td>
+                            <td class="text-center">By Separate Agreement</td>
+                            <td class="text-center highlight-col">By Separate Agreement</td>
+                            <td class="text-center">By Separate Agreement</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Pricing</td>
+                            <td class="text-center fw-bold">Custom Quote</td>
+                            <td class="text-center highlight-col fw-bold text-primary">Custom Quote</td>
+                            <td class="text-center fw-bold">Custom Quote</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td class="text-center">
+                                <a href="#management-enquiry" class="btn btn-sm btn-outline-scs select-mgmt-plan" data-level="Essential">Select Essential</a>
+                            </td>
+                            <td class="text-center highlight-col">
+                                <a href="#management-enquiry" class="btn btn-sm btn-primary-scs select-mgmt-plan" data-level="Business">Select Business</a>
+                            </td>
+                            <td class="text-center">
+                                <a href="#management-enquiry" class="btn btn-sm btn-outline-scs select-mgmt-plan" data-level="Complete">Select Complete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0 px-2">
+                <em>Essential, Business and Complete are proposed support enquiry options. Final service availability, monitoring schedules, support coverage, backup arrangements and responsibilities will be confirmed according to the agreed service scope.</em>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. WHO IS IT FOR? / WHY CHOOSE US? (Interactive Sliding Tabs) -->
+<section class="py-5 section-warm-white" id="who-is-it-for">
+    <div class="container py-4">
+        <div class="d-flex justify-content-center mb-5">
+            <ul class="nav comparison-tabs-nav" id="mgmtAudienceTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="audience-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-audience" type="button" role="tab"
+                            aria-controls="tab-audience" aria-selected="true">
+                        <i class="bi bi-people text-primary"></i> Who Is It For?
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="why-choose-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-why-choose" type="button" role="tab"
+                            aria-controls="tab-why-choose" aria-selected="false">
+                        <i class="bi bi-award text-primary"></i> Why Choose Us?
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content" id="mgmtAudienceTabsContent">
+            <!-- TAB 1: WHO IS IT FOR? -->
+            <div class="tab-pane fade show active" id="tab-audience" role="tabpanel" aria-labelledby="audience-tab">
+                <div class="section-header">
+                    <span class="section-tag">IDEAL AUDIENCE</span>
+                    <h2 class="section-title">Who Is SFTP Server Management For?</h2>
+                    <p class="section-subtitle">
+                        Designed for businesses and teams that regularly exchange important files and need assistance maintaining their SFTP server environment.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-briefcase"></i></div>
+                            <h3>Business Owners</h3>
+                            <p>Businesses sharing important files with customers, suppliers and business partners.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-terminal"></i></div>
+                            <h3>IT Administrators</h3>
+                            <p>Technical teams needing assistance with server configuration, security, monitoring and maintenance.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-printer"></i></div>
+                            <h3>Printing &amp; Media Agencies</h3>
+                            <p>Organisations transferring large artwork, media files and production documents.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-heart-pulse"></i></div>
+                            <h3>Healthcare &amp; Legal Organisations</h3>
+                            <p>Teams exchanging important reports, business documents and sensitive information.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-bank"></i></div>
+                            <h3>Banking &amp; Financial Teams</h3>
+                            <p>Organisations handling recurring statements, reports and financial file exchanges.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-building"></i></div>
+                            <h3>Engineering &amp; Construction Companies</h3>
+                            <p>Teams sharing drawings, project documents and large technical files.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: WHY CHOOSE US? -->
+            <div class="tab-pane fade" id="tab-why-choose" role="tabpanel" aria-labelledby="why-choose-tab">
+                <div class="section-header">
+                    <span class="section-tag">OUR STRENGTHS</span>
+                    <h2 class="section-title">Why Choose SuperFTPServers for SFTP Management?</h2>
+                    <p class="section-subtitle">
+                        SFTP-focused server assistance combined with practical management, monitoring and maintenance services.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-shield-lock"></i></div>
+                            <h3>SFTP-Focused Assistance</h3>
+                            <p>Management activities centred on SFTP configuration, user access and file-transfer requirements.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-tools"></i></div>
+                            <h3>Technical Management Support</h3>
+                            <p>Assistance with server configuration, supported software maintenance and technical investigations.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-activity"></i></div>
+                            <h3>Monitoring &amp; Maintenance</h3>
+                            <p>Resource monitoring, hardware and resource reports, and operating-system patch monitoring according to the agreed scope.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-card h-100">
+                            <div class="benefit-icon"><i class="bi bi-person-lock"></i></div>
+                            <h3>Security &amp; Access Management</h3>
+                            <p>Security audits, OS hardening, firewall configuration and assistance with SFTP user access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. SELF-MANAGED OR MANAGED? COMPARISON TABLE -->
+<section class="py-5 section-lavender" id="self-vs-managed">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">COMPARISON</span>
+            <h2 class="section-title">Self-Managed or Managed? Pick What Suits You</h2>
+            <p class="section-subtitle">
+                Compare internal administration with technical management assistance for your SFTP environment.
+            </p>
+        </div>
+
+        <div class="scs-table-wrapper">
+            <div class="table-responsive">
+                <table class="table scs-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">Criteria</th>
+                            <th style="width: 38%;">Self-Managed SFTP Environment</th>
+                            <th style="width: 38%;">Managed SFTP Assistance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Who manages the SFTP environment</td>
+                            <td>You or your in-house administrator manage the server and its day-to-day operations.</td>
+                            <td>CELEXSA assists with server administration and agreed technical management activities.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Initial server setup &amp; deployment</td>
+                            <td>Your team handles the initial SFTP server setup, configuration and deployment.</td>
+                            <td>CELEXSA can assist with initial server installation, configuration and basic setup.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP service configuration</td>
+                            <td>Your technical team configures the SFTP service and connection settings.</td>
+                            <td>CELEXSA can assist with SFTP environment configuration and related technical requirements.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP user account management</td>
+                            <td>You create, maintain and manage SFTP user accounts.</td>
+                            <td>Assistance with SFTP user setup and account configuration.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Folder access &amp; permissions</td>
+                            <td>You configure folder structures and manage individual user permissions.</td>
+                            <td>Assistance with configuring user access and folder permissions according to the supported environment.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Firewall configuration</td>
+                            <td>You create and maintain the firewall rules required for your SFTP environment.</td>
+                            <td>CELEXSA can assist with firewall installation and configuration.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">OS updates &amp; patch monitoring</td>
+                            <td>You monitor, test and apply the required operating-system updates and patches.</td>
+                            <td>CELEXSA provides operating-system patch monitoring and agreed maintenance assistance.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Supported software maintenance</td>
+                            <td>You install, maintain, update and troubleshoot the software used by your server.</td>
+                            <td>CELEXSA can assist with repairs and updates to supported software and applications.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP service monitoring</td>
+                            <td>You arrange your own monitoring and check the availability of your SFTP services.</td>
+                            <td>Monitoring of agreed services can be arranged according to the service scope.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Server health &amp; resource monitoring</td>
+                            <td>You monitor server resources and investigate unusual resource usage.</td>
+                            <td>Assistance with monitoring critical resources such as CPU and RAM.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Storage utilisation &amp; disk-space checks</td>
+                            <td>You check storage consumption and identify capacity requirements.</td>
+                            <td>Storage and disk-space review can be discussed as an additional monitoring requirement.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Resource utilisation reports</td>
+                            <td>You collect and review server resource information internally.</td>
+                            <td>CELEXSA can provide reports covering hardware and resource usage.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Performance review</td>
+                            <td>Your technical team investigates resource bottlenecks and performance issues.</td>
+                            <td>Performance-analysis assistance can be discussed where supported by the environment.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Security audits &amp; OS hardening</td>
+                            <td>You conduct security reviews and implement operating-system hardening yourself.</td>
+                            <td>CELEXSA provides security audit and OS-hardening assistance.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Antivirus &amp; malware scanning</td>
+                            <td>You arrange and perform security scans and investigate detected threats.</td>
+                            <td>On-request antivirus and malware scanning assistance, subject to availability and agreed scope.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Server log analysis</td>
+                            <td>You review available logs to investigate errors and unusual server activity.</td>
+                            <td>CELEXSA can assist with server log-file analysis and supported issue investigation.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP connectivity troubleshooting</td>
+                            <td>You investigate connection failures, authentication problems and transfer issues.</td>
+                            <td>Technical assistance with supported connection and server-related issues.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Hardware &amp; network issue investigation</td>
+                            <td>You coordinate investigation of hardware and network problems affecting the server.</td>
+                            <td>CELEXSA can assist with investigating supported hardware and network-related issues.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Backup planning &amp; arrangements</td>
+                            <td>You select, configure and manage your own backup arrangements.</td>
+                            <td>Backup assistance can be discussed and included in the agreed service scope.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Data restoration &amp; recovery</td>
+                            <td>You perform data restoration and verify recovered files yourself.</td>
+                            <td>CELEXSA can discuss backup and recovery assistance according to the available backup arrangements.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SFTP environment migration</td>
+                            <td>You plan and carry out the migration of files, users and access settings yourself.</td>
+                            <td>CELEXSA can assess migration requirements separately and help plan the agreed migration work.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Root / administrator access</td>
+                            <td>You manage your server using the administrative access available with your SFTP offering.</td>
+                            <td>Administrative activities are coordinated according to the access permissions and responsibilities agreed for the service.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Support coverage &amp; response time</td>
+                            <td>Your team handles administration and coordinates external support when required.</td>
+                            <td>Support availability and response arrangements are confirmed according to the agreed service scope.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Service cost &amp; pricing model</td>
+                            <td>Your team performs administration internally; no separate management assistance is requested.</td>
+                            <td>Management requirements are assessed and quoted separately.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Scope of management responsibilities</td>
+                            <td>You are responsible for server administration, maintenance and technical issue handling.</td>
+                            <td>Responsibilities, inclusions and exclusions are agreed before the management service begins.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Time spent on server administration</td>
+                            <td>Your team spends time on routine configuration, monitoring, maintenance and troubleshooting.</td>
+                            <td>Agreed management activities can reduce the administration work handled internally by your team.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Technical expertise required</td>
+                            <td>Requires internal knowledge of SFTP administration, server configuration and maintenance.</td>
+                            <td>CELEXSA provides technical assistance for the agreed server-management activities.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Best suited for</td>
+                            <td>Businesses with an in-house IT administrator or technical team capable of managing their SFTP environment.</td>
+                            <td>Businesses that need assistance with SFTP administration, monitoring, security and maintenance.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. FREQUENTLY ASKED QUESTIONS -->
+@await Html.PartialAsync("_FaqAccordion", new FaqAccordionViewModel
+{
+    Id = "management-faq",
+    Heading = "Frequently Asked Questions",
+    Description = "Answers to common questions about SFTP server management, maintenance and technical assistance.",
+    SearchPlaceholder = "Search server management FAQs (e.g., SFTP setup, monitoring, security)...",
+    StripClass = "section-lavender",
+    Categories = faqs,
+    CategoryOrder = new List<string> { "General", "Technical & OS", "Monitoring & Maintenance", "Services & Support" }
+})
+
+<!-- 8. MANAGEMENT CTA STRIP -->
+@await Html.PartialAsync("_CtaStrip", cta)
+
+<!-- 9. SERVER MANAGEMENT ENQUIRY FORM -->
+@await Html.PartialAsync("_EnquiryForm", enquiryForm)

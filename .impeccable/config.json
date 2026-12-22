@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-14T06:20:27.516Z",
+        "reason": "Matches reference site D:\\cel\\supercloudserver design system"
+      }
+    ]
+  }
+}

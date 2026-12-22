@@ -1,0 +1,216 @@
+@model SuperFTPServers.Models.EnquiryFormViewModel
+@{
+    var pageUrl = Context.Request.Path.Value ?? "/";
+    var isSftp = Model.SourceTag == "SFTP";
+    var isManagement = Model.SourceTag == "Server Management";
+    var isMigration = Model.SourceTag == "Server Migration";
+    var isContact = Model.SourceTag == "Contact";
+    var reqLabel = isMigration ? "Migration Requirements" : (isContact ? "Message" : "Your Requirements");
+}
+<section class="py-5 @(Model.StripClass == "strip-light" ? "bg-light" : Model.StripClass)" id="@Model.FormId">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <div class="text-center mb-4">
+                        <span class="section-tag">@(isManagement ? "MANAGEMENT ENQUIRY" : (isMigration ? "SFTP MIGRATION" : "Direct Setup"))</span>
+                        <h2 class="fw-bold mb-2">@Model.Heading</h2>
+                        @if (!string.IsNullOrWhiteSpace(Model.Description))
+                        {
+                            <p class="text-secondary">@Model.Description</p>
+                        }
+                    </div>
+
+                    <form action="/enquiry/submit" method="post" class="js-enquiry-form" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="SourceTag" value="@Model.SourceTag" />
+                        <input type="hidden" name="PageUrl" value="@pageUrl" />
+
+                        <div class="js-form-status" hidden role="status" aria-live="polite"></div>
+                        @if (TempData["EnquirySuccess"] is string okMsg)
+                        {
+                            <div class="alert alert-success p-3 rounded-3 mb-4" role="status">@okMsg</div>
+                        }
+                        @if (TempData["EnquiryError"] is string errMsg)
+                        {
+                            <div class="alert alert-danger p-3 rounded-3 mb-4" role="alert">@errMsg</div>
+                        }
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="@Model.FormId-FullName">Full Name <span class="text-danger">*</span></label>
+                                <input id="@Model.FormId-FullName" name="FullName" type="text" class="form-control" data-required="true" required />
+                                <div class="field-error text-danger small mt-1" data-error-for="FullName"></div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="@Model.FormId-CompanyName">
+                                    Company Name @if (Model.CompanyRequired) { <span class="text-danger">*</span> }
+                                </label>
+                                <input id="@Model.FormId-CompanyName"
+                                       name="CompanyName"
+                                       type="text"
+                                       class="form-control"
+                                       data-required="@(Model.CompanyRequired ? "true" : "false")"
+                                       @(Model.CompanyRequired ? "required" : null) />
+                                <div class="field-error text-danger small mt-1" data-error-for="CompanyName"></div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="@Model.FormId-BusinessEmail">Business Email <span class="text-danger">*</span></label>
+                                <input id="@Model.FormId-BusinessEmail" name="BusinessEmail" type="email" class="form-control" data-required="true" required />
+                                <div class="field-error text-danger small mt-1" data-error-for="BusinessEmail"></div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="@Model.FormId-PhoneNumber">Phone Number <span class="text-danger">*</span></label>
+                                <input id="@Model.FormId-PhoneNumber" name="PhoneNumber" type="tel" class="form-control" data-required="true" required />
+                                <div class="field-error text-danger small mt-1" data-error-for="PhoneNumber"></div>
+                            </div>
+
+                            @if (isSftp)
+                            {
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-SelectedPackage">Selected SFTP Package</label>
+                                    <select id="@Model.FormId-SelectedPackage" name="SelectedPackage" class="form-select">
+                                        <option value="">Select a package</option>
+                                        @foreach (var plan in Model.Plans)
+                                        {
+                                            <option value="@plan.Id">@plan.FormLabel</option>
+                                        }
+                                        <option value="custom">Custom Configuration</option>
+                                        <option value="not-sure">Not Sure</option>
+                                    </select>
+                                    <div class="field-error text-danger small mt-1" data-error-for="SelectedPackage"></div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ExpectedStorage">Expected Storage Requirement</label>
+                                    <input id="@Model.FormId-ExpectedStorage" name="ExpectedStorage" type="text" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ExpectedBandwidth">Expected Bandwidth</label>
+                                    <input id="@Model.FormId-ExpectedBandwidth" name="ExpectedBandwidth" type="text" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-MaximumFileSize">Maximum File Size</label>
+                                    <input id="@Model.FormId-MaximumFileSize" name="MaximumFileSize" type="text" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-NumberOfUsers">Number of Users</label>
+                                    <input id="@Model.FormId-NumberOfUsers" name="NumberOfUsers" type="text" class="form-control" />
+                                </div>
+                            }
+                            else if (isManagement)
+                            {
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-CurrentServerEnvironment">Current Server Environment</label>
+                                    <input id="@Model.FormId-CurrentServerEnvironment" name="CurrentServerEnvironment" type="text" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ManagementSupportLevel">Management Support Level</label>
+                                    <select id="@Model.FormId-ManagementSupportLevel" name="ManagementSupportLevel" class="form-select">
+                                        <option value="">Select a support level</option>
+                                        <option value="Essential">Essential</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Complete">Complete</option>
+                                        <option value="Not Sure">Not Sure</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ManagementAssistanceRequired">Management Assistance Required</label>
+                                    <select id="@Model.FormId-ManagementAssistanceRequired" name="ManagementAssistanceRequired" class="form-select">
+                                        <option value="">Select an option</option>
+                                        <option value="Setup and Configuration">Setup and Configuration</option>
+                                        <option value="Monitoring and Reports">Monitoring and Reports</option>
+                                        <option value="Security Configuration">Security Configuration</option>
+                                        <option value="Updates and Patching">Updates and Patching</option>
+                                        <option value="Backup and Recovery Assistance">Backup and Recovery Assistance</option>
+                                        <option value="Hardware or Network Troubleshooting">Hardware or Network Troubleshooting</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            }
+                            else if (isMigration)
+                            {
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-CurrentSftpProvider">Current SFTP Provider or Environment</label>
+                                    <input id="@Model.FormId-CurrentSftpProvider" name="CurrentSftpProvider" type="text" class="form-control" placeholder="Tell us where your existing SFTP environment is currently running." />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ApproximateDataSize">Approximate Data Size</label>
+                                    <input id="@Model.FormId-ApproximateDataSize" name="ApproximateDataSize" type="text" class="form-control" placeholder="Enter the estimated amount of data to be transferred." />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-NumberOfUsers">Number of SFTP Users</label>
+                                    <input id="@Model.FormId-NumberOfUsers" name="NumberOfUsers" type="text" class="form-control" placeholder="Enter the approximate number of existing user accounts." />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ApproximateFileCount">Approximate File Count</label>
+                                    <input id="@Model.FormId-ApproximateFileCount" name="ApproximateFileCount" type="text" class="form-control" placeholder="Provide an approximate number of files, if known." />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-PreferredMigrationDate">Preferred Migration Date</label>
+                                    <input id="@Model.FormId-PreferredMigrationDate" name="PreferredMigrationDate" type="date" class="form-control" />
+                                </div>
+                            }
+                            else if (isContact)
+                            {
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-ServiceRequired">Service Required</label>
+                                    <select id="@Model.FormId-ServiceRequired" name="ServiceRequired" class="form-select">
+                                        <option value="">Select a service</option>
+                                        <option value="SFTP Servers">SFTP Servers</option>
+                                        <option value="Server Management">Server Management</option>
+                                        <option value="Server Migration">Server Migration</option>
+                                        <option value="Not Sure">Not Sure</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="@Model.FormId-PackageOfInterest">Selected Plan</label>
+                                    <select id="@Model.FormId-PackageOfInterest" name="PackageOfInterest" class="form-select">
+                                        <option value="Corporate">Corporate</option>
+                                        <option value="SME">SME</option>
+                                        <option value="Small Business">Small Business</option>
+                                        <option value="Custom">Custom</option>
+                                    </select>
+                                </div>
+                            }
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="@Model.FormId-Requirements">@reqLabel <span class="text-danger">*</span></label>
+                                <textarea id="@Model.FormId-Requirements" name="Requirements" class="form-control" rows="4" data-required="true" required placeholder="@(isMigration ? "Tell us about your current folder structure, access permissions, connection dependencies and any special migration requirements." : null)"></textarea>
+                                <div class="field-error text-danger small mt-1" data-error-for="Requirements"></div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input id="@Model.FormId-Consent" name="Consent" type="checkbox" value="true" class="form-check-input" />
+                                    <label class="form-check-label text-secondary small" for="@Model.FormId-Consent">
+                                        I would like to be contacted about my enquiry, and to receive offers and promotions from SuperFTPServers by email and WhatsApp.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <button type="submit" class="btn btn-primary-scs w-100 justify-content-center py-3 fs-6">
+                                    <span>@Model.SubmitButtonText</span> <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

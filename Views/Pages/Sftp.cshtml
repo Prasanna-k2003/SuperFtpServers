@@ -1,0 +1,1182 @@
+@using System.Text.Json
+@using System.Globalization
+@using SuperFTPServers.Models
+@inject SuperFTPServers.Services.ContentDataService DataService
+@{
+    ViewData["Title"] = "SFTP Hosting Packages | SuperFTPServers";
+    ViewData["MetaDescription"] = "Explore SFTP hosting packages for secure file transfers and reliable file sharing. Compare available plans and choose the right SFTP package for your file transfer needs.";
+
+    var plans = ViewBag.Plans as List<PlanModel> ?? new List<PlanModel>();
+    var faqs = ViewBag.Faqs as List<FaqCategoryModel> ?? new List<FaqCategoryModel>();
+    var hasHeroImage = DataService.ImageExists("hero-sftp.jpg");
+    var inCulture = CultureInfo.GetCultureInfo("en-IN");
+
+    var cta = new CtaStripViewModel
+    {
+        Heading = "Ready to Secure Your Business File Transfers?",
+        Description = "Choose your SFTP plan or tell us about your file-transfer requirements. Our team will help you identify a suitable solution.",
+        FormAnchor = "#sftp-enquiry",
+        WhatsAppUrl = "https://wa.me/917401666633?text=Hi%2C%20I%27m%20interested%20in%20SuperFTPServers%20SFTP%20packages.%20Please%20help%20me%20select%20the%20right%20plan%20for%20my%20business.",
+        StripClass = "section-warm-white"
+    };
+
+    var enquiryForm = new EnquiryFormViewModel
+    {
+        FormId = "sftp-enquiry",
+        SourceTag = "SFTP",
+        Heading = "Get Started With SFTP",
+        Description = "Tell us about your business and file-transfer requirements. Our team will review your request and help you select the appropriate package.",
+        SubmitButtonText = "Submit Enquiry",
+        CompanyRequired = true,
+        StripClass = "section-lavender",
+        Plans = plans
+    };
+}
+
+<!-- 1. HERO SECTION -->
+<section class="hero-section" id="overview">
+    <div class="container">
+        <div class="row align-items-start g-5">
+            <div class="col-lg-6 hero-text-col">
+                <div class="hero-pill">
+                    <i class="bi bi-shield-lock-fill"></i> SFTP SERVER SOLUTIONS
+                </div>
+                <h1 class="hero-title">
+                    Move Your Business Files <span>Faster and More Securely</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Transfer, store and share important business files through secure SFTP servers designed for businesses that require encrypted connections, large file capacity and controlled user access. Choose a package suited to your storage, bandwidth and file-transfer requirements.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#plans" class="btn btn-primary-scs fs-6">
+                        <i class="bi bi-grid-fill"></i> Explore SFTP Plans
+                    </a>
+                </div>
+
+                <div class="hero-trust-bar hero-trust-two-col">
+                    <div class="hero-trust-item">
+                        <i class="bi bi-lightning-charge-fill"></i> Secure. Fast. Seamless.
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-file-earmark-arrow-up"></i> Supports large files up to 5 GB.
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-shield-lock-fill"></i> Secure file transfer over SSH.
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-terminal-fill"></i> Server root access and managed SFTP.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 hero-media-col">
+                <div class="hero-datacenter-wrapper">
+                    <div class="hero-datacenter-card">
+                        @if (hasHeroImage)
+                        {
+                            <img src="~/images/hero-sftp.jpg" asp-append-version="true"
+                                 alt="Secure SFTP server infrastructure for business file transfers" class="hero-datacenter-img" />
+                        }
+                        else
+                        {
+                            <div class="hero-svg-box" role="img" aria-label="Secure SFTP server infrastructure for business file transfers">
+                                <svg viewBox="0 0 460 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+                                    <rect x="8" y="8" width="444" height="234" rx="12" fill="#171923" stroke="#A78BFA" stroke-width="1.5" />
+                                    <rect x="28" y="38" width="122" height="118" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                                    <path d="M62 70h20l6 7h22a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H62a4 4 0 0 1-4-4V77a4 4 0 0 1 4-4z" fill="#34364F" stroke="#A78BFA" stroke-width="1.8" />
+                                    <line x1="70" y1="90" x2="102" y2="90" stroke="#F7F7FC" stroke-width="2" stroke-linecap="round" />
+                                    <line x1="70" y1="98" x2="94" y2="98" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                                    <text x="89" y="136" text-anchor="middle" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Business Files</text>
+
+                                    <line x1="156" y1="97" x2="302" y2="97" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 5" />
+                                    <polygon points="298,91 308,97 298,103" fill="#A78BFA" />
+                                    <circle cx="230" cy="97" r="28" fill="#34364F" stroke="#A78BFA" stroke-width="2" />
+                                    <rect x="220" y="95" width="20" height="15" rx="3" fill="#A78BFA" />
+                                    <path d="M224 95v-5a6 6 0 0 1 12 0v5" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" />
+                                    <text x="230" y="144" text-anchor="middle" fill="#A78BFA" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">SSH ENCRYPTED</text>
+
+                                    <rect x="308" y="30" width="124" height="134" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                                    <rect x="322" y="46" width="96" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="334" cy="57" r="3" fill="#A78BFA" />
+                                    <line x1="344" y1="57" x2="404" y2="57" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                                    <rect x="322" y="76" width="96" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="334" cy="87" r="3" fill="#A78BFA" />
+                                    <line x1="344" y1="87" x2="404" y2="87" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                                    <rect x="322" y="106" width="96" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                                    <circle cx="334" cy="117" r="3" fill="#A78BFA" />
+                                    <line x1="344" y1="117" x2="404" y2="117" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                                    <text x="370" y="150" text-anchor="middle" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">SFTP Server</text>
+
+                                    <rect x="28" y="182" width="404" height="42" rx="10" fill="#34364F" stroke="#A78BFA" />
+                                    <circle cx="50" cy="203" r="5" fill="#A78BFA" />
+                                    <text x="64" y="207" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Dedicated Static IP</text>
+                                    <rect x="206" y="191" width="1" height="24" fill="#A78BFA" />
+                                    <text x="224" y="207" fill="#F7F7FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="500">Large File Transfer Ready</text>
+                                </svg>
+                            </div>
+                        }
+
+                        <div class="hero-datacenter-top-pill">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="server-status-dot"></span>
+                                <span class="fw-semibold">SSH-Encrypted SFTP Environment</span>
+                            </div>
+                            <span class="badge-stat">
+                                <i class="bi bi-shield-lock-fill text-success me-1"></i> Port 22
+                            </span>
+                        </div>
+
+                        <div class="hero-banner-stepper">
+                            <div class="stepper-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="stepper-tag">How It Works</span>
+                                    <span class="stepper-heading">Get Started in Three Steps</span>
+                                </div>
+                            </div>
+
+                            <div class="stepper-items-grid">
+                                <a href="#plans" class="stepper-step-item">
+                                    <span class="stepper-step-num">1</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Choose Your Plan</span>
+                                        <span class="stepper-step-desc">Storage &amp; user capacity</span>
+                                    </div>
+                                </a>
+                                <a href="#sftp-enquiry" class="stepper-step-item">
+                                    <span class="stepper-step-num">2</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Configure Your Access</span>
+                                        <span class="stepper-step-desc">Prepared for your package</span>
+                                    </div>
+                                </a>
+                                <a href="#management" class="stepper-step-item">
+                                    <span class="stepper-step-num">3</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Connect and Transfer</span>
+                                        <span class="stepper-step-desc">Compatible SFTP client</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. KEY BENEFITS (6 cards, 3 per row) -->
+<section class="py-5 section-lavender" id="benefits">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">Key Benefits</span>
+            <h2 class="section-title">Everything You Need for Secure Business File Transfers</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-shield-lock"></i></div>
+                    <h3>Secure Transfers</h3>
+                    <p>SSH encryption protects SFTP connections and login credentials.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                    <h3>Large File Support</h3>
+                    <p>Transfer files up to 1 GB, 2 GB or 5 GB, depending on your package.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-hdd-network"></i></div>
+                    <h3>Dedicated Access</h3>
+                    <p>A dedicated static IP provides a consistent endpoint for your SFTP environment.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-people"></i></div>
+                    <h3>Flexible User Management</h3>
+                    <p>Choose a package with user capacity suited to your team's access needs.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-headset"></i></div>
+                    <h3>Managed Support</h3>
+                    <p>Optional managed assistance is available for setup and SFTP environment support.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-terminal"></i></div>
+                    <h3>Client Compatibility</h3>
+                    <p>Connect using FileZilla, WinSCP, Cyberduck and compatible command-line clients.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-window-desktop"></i></div>
+                    <h3>Browser-Based File Management</h3>
+                    <p>Manage uploads, downloads and folders through a browser-based file manager.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-arrow-left-right"></i></div>
+                    <h3>Automated Partner File Exchange</h3>
+                    <p>Schedule or trigger file exchanges with external partner servers and storage.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-diagram-3"></i></div>
+                    <h3>High-Availability SFTP Endpoints</h3>
+                    <p>Use resilient transfer endpoints designed to maintain access during service disruptions.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-layers"></i></div>
+                    <h3>Concurrent File Transfer Sessions</h3>
+                    <p>Handle simultaneous SFTP sessions for users and connected systems, within service limits.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-globe2"></i></div>
+                    <h3>Global Deployment &amp; Data Residency</h3>
+                    <p>Choose supported regions to meet data-location needs and serve distributed teams.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/#pricing" class="benefit-card d-block text-decoration-none">
+                    <div class="benefit-icon"><i class="bi bi-share"></i></div>
+                    <h3>Secure Partner File Sharing</h3>
+                    <p>Share files with external partners through controlled portals and secure upload links.</p>
+                </a>
+            </div>
+        </div>
+
+        <p class="benefits-trust-line text-center mt-4 mb-0">
+            Trusted by your Clients, Consociates &amp; Competitors.
+        </p>
+    </div>
+</section>
+
+<!-- 3. PLANS & PRICING -->
+<section class="pricing-section section-lavender" id="plans">
+    <div id="pricing" style="scroll-margin-top: 88px;"></div>
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">SFTP PLANS &amp; PRICING</span>
+            <h2 class="section-title">Choose the Right SFTP Plan for Your Business</h2>
+            <p class="section-subtitle">
+                Choose the storage, bandwidth, maximum file size and SFTP user capacity that fit your requirements.
+            </p>
+        </div>
+
+        <!-- Billing Switcher (Monthly default, Yearly with Save 70%) -->
+        <div class="d-flex flex-column align-items-center justify-content-center mb-4">
+            <div class="billing-term-pill-toggle p-1 bg-white border rounded-pill shadow-sm d-inline-flex gap-1 justify-content-center" role="group" aria-label="Billing period selector">
+                <button type="button" class="btn btn-sm rounded-pill billing-cycle-btn px-4 py-2 active" data-cycle="monthly" aria-pressed="true">
+                    <span>Monthly</span>
+                </button>
+                <button type="button" class="btn btn-sm rounded-pill billing-cycle-btn px-4 py-2" data-cycle="yearly" aria-pressed="false">
+                    <span>Yearly</span>
+                    <span class="badge bg-success text-white ms-2 small">Save 70%</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Three Offer Banners -->
+        <div class="savings-highlights-strip mb-5">
+            <div class="row g-2 justify-content-center text-center">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="savings-chip">
+                        <i class="bi bi-gift-fill me-2"></i> Pay for 10 months, use for 12 (2 months free)
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="savings-chip">
+                        <i class="bi bi-cash-stack me-2"></i> Save up to 70% on yearly billing
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="savings-chip">
+                        <i class="bi bi-shield-lock-fill me-2"></i> Lock in your price for a full year
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Equal Pricing Cards (SMALL BIZ, SME, CORPORATE) -->
+        <div class="row g-4 justify-content-center align-items-stretch">
+            @foreach (var plan in plans)
+            {
+                var inrMonthly = plan.Id == "small-biz" ? 2499 : (plan.Id == "sme" ? 4999 : 8333);
+                var inrYearly = plan.Id == "small-biz" ? 29990 : (plan.Id == "sme" ? 59990 : 99990);
+                var usdMonthly = plan.Id == "small-biz" ? 33.25m : (plan.Id == "sme" ? 66.58m : 108.25m);
+                var usdYearly = plan.Id == "small-biz" ? 399 : (plan.Id == "sme" ? 799 : 1299);
+                var inrMonthlyOrig = Math.Round(inrMonthly / 0.3);
+                var usersShort = plan.Id == "small-biz" ? "Up to 100" : "Unlimited";
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card sftp-pricing-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="plan-header text-center">
+                                <h3 class="plan-name">@plan.Name.ToUpper()</h3>
+
+                                <div class="plan-price-box mt-3"
+                                     data-plan-name="@plan.Name"
+                                     data-inr-monthly="@inrMonthly"
+                                     data-inr-yearly="@inrYearly"
+                                     data-usd-monthly="@usdMonthly"
+                                     data-usd-yearly="@usdYearly">
+                                    <div class="plan-original-strike text-decoration-line-through small mb-1">
+                                        ₹@inrMonthlyOrig.ToString("N0", inCulture)
+                                    </div>
+                                    <div class="plan-main-price-row d-inline-flex align-items-baseline justify-content-center flex-wrap gap-1">
+                                        <span class="plan-currency">₹</span><span class="plan-amount">@inrMonthly.ToString("N0", inCulture)</span>
+                                        <span class="plan-period ms-1">/ month</span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="plan-save-pill">
+                                            <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                                            <span class="save-badge-text">Save 70%</span>
+                                        </span>
+                                    </div>
+                                    <p class="plan-sub-period small mt-3 mb-0">
+                                        Pay monthly or yearly. Yearly billing is shown with a 70% saving. Storage and bandwidth are shown on each package.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="plan-specs-summary specs-grid-4 text-start">
+                                <div class="spec-item">
+                                    <span class="spec-label"><i class="bi bi-hdd-stack" aria-hidden="true"></i> Storage</span>
+                                    <span class="spec-val">@plan.StorageGB GB</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Bandwidth</span>
+                                    <span class="spec-val">@plan.BandwidthTB TB</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label"><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i> Max File</span>
+                                    <span class="spec-val">@plan.MaxFileGB GB</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label"><i class="bi bi-people" aria-hidden="true"></i> Users</span>
+                                    <span class="spec-val">@usersShort</span>
+                                </div>
+                            </div>
+
+                            <ul class="sftp-check-list mt-3 mb-4">
+                                <li><i class="bi bi-hdd-stack" aria-hidden="true"></i> <span>@plan.StorageGB GB Storage</span></li>
+                                <li><i class="bi bi-arrow-left-right" aria-hidden="true"></i> <span>@plan.BandwidthTB TB Bandwidth</span></li>
+                                <li><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i> <span>Up to @plan.MaxFileGB GB Per File</span></li>
+                                <li><i class="bi bi-people" aria-hidden="true"></i> <span>@plan.UsersLabel</span></li>
+                                <li><i class="bi bi-shield-lock" aria-hidden="true"></i> <span>Secure SFTP Access</span></li>
+                                <li><i class="bi bi-globe2" aria-hidden="true"></i> <span>Dedicated Static IP</span></li>
+                            </ul>
+                        </div>
+
+                        <button type="button" class="btn btn-primary-scs sftp-buy-btn w-100 justify-content-center js-select-plan" data-plan-id="@plan.Id">
+                            <span>BUY NOW</span> <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- 6. Custom Configuration Banner Below Pricing Cards -->
+        <div class="custom-quote-banner mt-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-primary text-white mb-2 px-3 py-1">CUSTOM CONFIGURATION</span>
+                    <h3 class="fw-bold mb-2 text-white">Need more than a standard plan?</h3>
+                    <p class="text-secondary mb-0">
+                        If your requirements exceed our standard packages, contact our team to discuss a suitable configuration.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <button type="button" class="btn btn-primary-scs js-select-plan" data-plan-id="custom">
+                        <i class="bi bi-sliders"></i> Request a Custom Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. INTERACTIVE SFTP PLAN CALCULATOR -->
+<section class="py-5 section-warm-white" id="calculator">
+    <div id="sftp-calculator" style="scroll-margin-top: 88px;"></div>
+    <script id="plans-data" type="application/json">@Html.Raw(JsonSerializer.Serialize(plans))</script>
+
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">Resource Sizing</span>
+            <h2 class="section-title">Find the Right SFTP Plan for Your Requirements</h2>
+            <p class="section-subtitle">
+                Choose your required storage, transfer volume, maximum file size and user capacity. The calculator will suggest the most suitable published SFTP package.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="calculator-card">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-7">
+                            <!-- Storage Slider (100 GB to 500 GB) -->
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                                    <label class="fw-bold fs-6" for="calc-storage-slider">
+                                        <i class="bi bi-hdd-stack me-2"></i>Required Storage (GB)
+                                    </label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input id="calc-storage-num" type="number" class="calc-num-input" min="100" max="800" step="50" value="100" aria-label="Required Storage in GB" />
+                                        <span class="small fw-semibold text-white-50">GB</span>
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range calculator-slider" id="calc-storage-slider" min="100" max="800" step="50" value="100" />
+                                <div class="d-flex justify-content-between text-secondary small">
+                                    <span>100 GB</span>
+                                    <span>200 GB</span>
+                                    <span>500 GB</span>
+                                    <span>800 GB</span>
+                                </div>
+                            </div>
+
+                            <!-- Bandwidth Slider (1 TB to 8 TB) -->
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                                    <label class="fw-bold fs-6" for="calc-bandwidth-slider">
+                                        <i class="bi bi-activity me-2"></i>Expected Bandwidth (TB)
+                                    </label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input id="calc-bandwidth-num" type="number" class="calc-num-input" min="1" max="8" step="1" value="1" aria-label="Expected Bandwidth in TB" />
+                                        <span class="small fw-semibold text-white-50">TB</span>
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range calculator-slider" id="calc-bandwidth-slider" min="1" max="8" step="1" value="1" />
+                                <div class="d-flex justify-content-between text-secondary small">
+                                    <span>1 TB</span>
+                                    <span>2 TB</span>
+                                    <span>5 TB</span>
+                                    <span>8 TB</span>
+                                </div>
+                            </div>
+
+                            <!-- Max File Size Slider (1 GB to 8 GB) -->
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                                    <label class="fw-bold fs-6" for="calc-file-slider">
+                                        <i class="bi bi-file-earmark-arrow-up me-2"></i>Max File Size (GB)
+                                    </label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input id="calc-file-num" type="number" class="calc-num-input" min="1" max="8" step="1" value="1" aria-label="Max File Size in GB" />
+                                        <span class="small fw-semibold text-white-50">GB</span>
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range calculator-slider" id="calc-file-slider" min="1" max="8" step="1" value="1" />
+                                <div class="d-flex justify-content-between text-secondary small">
+                                    <span>1 GB</span>
+                                    <span>2 GB</span>
+                                    <span>5 GB</span>
+                                    <span>8 GB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estimated SFTP Package Cost Summary Column -->
+                        <div class="col-lg-5 text-center border-start border-secondary border-opacity-25 ps-lg-4">
+                            <div id="calc-result-plan" aria-live="polite">
+                                <h3 class="small text-uppercase fw-bold text-white mt-1 mb-2" style="letter-spacing: 0.08em;">ESTIMATED SFTP PACKAGE COST</h3>
+                                <div id="calc-price-wrap" class="my-2">
+                                    <span class="fs-2 fw-bold text-primary" id="calc-currency-symbol">₹</span><span class="display-5 fw-extrabold text-white" id="calc-total-price">2,499</span>
+                                    <span class="text-secondary" id="calc-period">/ month</span>
+                                </div>
+                                <div id="calc-custom-label" class="h4 fw-bold text-white my-3" hidden>Custom package</div>
+                                <p class="small text-secondary mx-auto mb-3" style="max-width: 340px; line-height: 1.55;">
+                                    Estimated cost for the SFTP package that matches your selected configuration. Storage, bandwidth, maximum file size and user capacity depend on your selected plan.
+                                </p>
+
+                                <button type="button" class="btn btn-primary-scs w-100 justify-content-center mt-1" id="calc-choose-plan-btn">
+                                    <i class="bi bi-check2-circle"></i> START WITH THIS PLAN
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. MANAGEMENT / MIGRATION TAB STRIP -->
+<section class="py-5 section-warm-white" id="management">
+    <div class="container py-4">
+        <div class="d-flex justify-content-center mb-5">
+            <ul class="nav comparison-tabs-nav" id="servicesTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="server-management-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-server-management" type="button" role="tab"
+                            aria-controls="tab-server-management" aria-selected="true">
+                        <i class="bi bi-gear-wide-connected text-primary"></i> Server Management
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="server-migration-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-server-migration" type="button" role="tab"
+                            aria-controls="tab-server-migration" aria-selected="false">
+                        <i class="bi bi-arrow-left-right text-primary"></i> Server Migration
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content" id="servicesTabsContent">
+            <!-- TAB 1: SERVER MANAGEMENT -->
+            <div class="tab-pane fade show active" id="tab-server-management" role="tabpanel" aria-labelledby="server-management-tab">
+                <div class="section-header">
+                    <span class="section-tag">MANAGEMENT LEVEL</span>
+                    <h2 class="section-title">Choose Your Level of Management</h2>
+                    <p class="section-subtitle">
+                        Manage everything yourself, or let CELEXSA engineers assist with agreed tasks.
+                    </p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-5 col-md-6">
+                        <div class="mgmt-card self-managed">
+                            <span class="mgmt-badge self"><i class="bi bi-terminal-fill me-2"></i>Self-Managed</span>
+                            <h3 class="fw-bold mb-3">You Stay in Control</h3>
+                            <p class="text-secondary mb-4">
+                                You manage server configurations, accounts and day-to-day requirements yourself.
+                            </p>
+                            <ul class="plan-features-list mb-4">
+                                <li><i class="bi bi-check-circle-fill"></i> Manage your server configurations</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Create and manage user accounts</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Handle day-to-day requirements</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Add managed support later if your needs change</li>
+                            </ul>
+                            <a href="#plans" class="btn btn-cyan-scs w-100 justify-content-center">Choose a Plan</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-md-6">
+                        <div class="mgmt-card fully-managed">
+                            <span class="mgmt-badge fully"><i class="bi bi-shield-check me-2"></i>Fully Managed</span>
+                            <h3 class="fw-bold mb-3">Engineer-Assisted Care</h3>
+                            <p class="text-secondary mb-4">
+                                CELEXSA engineers assist with agreed setup, security, monitoring and maintenance tasks.
+                            </p>
+                            <ul class="plan-features-list mb-4">
+                                <li><i class="bi bi-check-circle-fill"></i> Agreed setup and configuration help</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Security configuration assistance</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Monitoring and resource reports</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Maintenance and troubleshooting support</li>
+                            </ul>
+                            <a href="/server-management" class="btn btn-primary-scs w-100 justify-content-center">
+                                <span>Explore Server Management Services &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SERVER MIGRATION -->
+            <div class="tab-pane fade" id="tab-server-migration" role="tabpanel" aria-labelledby="server-migration-tab">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="section-tag">MIGRATION SUPPORT</span>
+                        <h2 class="section-title">SFTP Migration Support</h2>
+                        <p class="text-secondary mb-4">
+                            Our team can review your existing SFTP environment, assess your requirements and help plan the move of your files, users and permissions.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 bg-white shadow-sm">
+                                    <i class="bi bi-telephone-inbound-fill text-primary fs-4 mb-2 d-block"></i>
+                                    <h6 class="fw-bold mb-1">Direct Phone Support</h6>
+                                    <a href="tel:+917401666633" class="text-primary fw-bold">+91 7401 6666 33</a>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 bg-white shadow-sm">
+                                    <i class="bi bi-chat-square-text-fill text-info fs-4 mb-2 d-block"></i>
+                                    <h6 class="fw-bold mb-1">Online Enquiry Form</h6>
+                                    <a href="/server-migration#migration-enquiry" class="text-primary fw-bold small">Submit a request online</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="bi bi-box-arrow-in-right text-primary"></i>
+                                <strong class="text-primary">Need to move your SFTP environment?</strong>
+                            </div>
+                            <p class="small text-secondary mb-2">
+                                We plan the scope, transfer the agreed files, then check folders and access before changeover.
+                            </p>
+                            <a href="/server-migration" class="btn btn-sm btn-primary-scs">
+                                <span>View Migration Details &amp; Request Assessment &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="bg-light p-4 p-lg-5 rounded-4 border">
+                            <h5 class="fw-bold mb-4">How Our Migration Process Works</h5>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; flex-shrink: 0;">1</div>
+                                <div>
+                                    <strong class="d-block text-dark">Assessment</strong>
+                                    <span class="text-secondary small">Review your existing SFTP environment and requirements.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; flex-shrink: 0;">2</div>
+                                <div>
+                                    <strong class="d-block text-dark">Migration Planning</strong>
+                                    <span class="text-secondary small">Agree the scope, responsibilities and schedule.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; flex-shrink: 0;">3</div>
+                                <div>
+                                    <strong class="d-block text-dark">File Transfer</strong>
+                                    <span class="text-secondary small">Transfer the agreed files and data.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; flex-shrink: 0;">4</div>
+                                <div>
+                                    <strong class="d-block text-dark">Validation</strong>
+                                    <span class="text-secondary small">Check files, folder structure and access permissions.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; flex-shrink: 0;">5</div>
+                                <div>
+                                    <strong class="d-block text-dark">Completion</strong>
+                                    <span class="text-secondary small">Complete the agreed changeover after testing and approval.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. THREE-TAB STRIP (Security & Control | What's Included | Who Is It For?) -->
+<section class="py-5 section-lavender" id="features">
+    <div class="container py-4">
+        <div class="d-flex justify-content-center mb-4">
+            <ul class="nav comparison-tabs-nav" id="featureTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="security-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-security" type="button" role="tab" aria-controls="tab-security"
+                            aria-selected="true">
+                        <i class="bi bi-shield-check"></i> Security &amp; Reliability
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="included-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-included" type="button" role="tab" aria-controls="tab-included"
+                            aria-selected="false">
+                        <i class="bi bi-grid-fill"></i> What Is Included
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="usecases-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-usecases" type="button" role="tab" aria-controls="tab-usecases"
+                            aria-selected="false">
+                        <i class="bi bi-people-fill"></i> Who Is This For?
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content" id="featuresTabContent">
+            <!-- TAB 1: Security & Reliability -->
+            <div class="tab-pane fade show active" id="tab-security" role="tabpanel" aria-labelledby="security-tab">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="section-tag">SECURITY &amp; RELIABILITY</span>
+                        <h2 class="section-title mb-3">Security &amp; Reliability</h2>
+                        <p class="text-secondary mb-4">
+                            Protect your business file transfers with encrypted connections, controlled user access and security visibility. Manage who can access your SFTP environment and how files are securely exchanged.
+                        </p>
+
+                        <div class="d-flex flex-column gap-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="sec-row-icon"><i class="bi bi-shield-lock"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Secure Transfers &amp; Data Protection</h5>
+                                    <p class="text-secondary small mb-0">Protect SFTP connections with SSH encryption and safeguard stored files using encryption at rest where supported.</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="sec-row-icon"><i class="bi bi-person-check"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Controlled User &amp; Identity Access</h5>
+                                    <p class="text-secondary small mb-0">Manage folder permissions and user access with supported MFA, Single Sign-On and automated identity provisioning.</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="sec-row-icon"><i class="bi bi-journal-check"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Audit &amp; Network Security</h5>
+                                    <p class="text-secondary small mb-0">Improve security visibility through audit logs, SIEM integration, private networking and dedicated SFTP infrastructure where available.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="bg-white p-4 p-lg-5 rounded-4 border shadow-sm">
+                            <div class="d-flex align-items-start justify-content-between mb-4">
+                                <div>
+                                    <span class="small text-uppercase fw-bold d-block mb-1" style="color: var(--indigo-slate); letter-spacing: 0.06em;">PLATFORM ARCHITECTURE</span>
+                                    <h3 class="fw-extrabold mb-0">SFTP Server at a Glance</h3>
+                                </div>
+                                <div class="glance-shield-badge"><i class="bi bi-shield-lock-fill"></i></div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="glance-tile text-center">
+                                        <span class="d-block fw-bold mb-1">Encrypted Transfers</span>
+                                        <small class="text-muted">SSH encrypted connections.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="glance-tile text-center">
+                                        <span class="d-block fw-bold mb-1">Standard Port</span>
+                                        <small class="text-muted">SFTP on port 22.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="glance-tile text-center">
+                                        <span class="d-block fw-bold mb-1">Encrypted Logins</span>
+                                        <small class="text-muted">Secure login for every user.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="glance-tile text-center">
+                                        <span class="d-block fw-bold mb-1">Per-User Access</span>
+                                        <small class="text-muted">Individual access rights.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="glance-tile text-center">
+                                        <span class="d-block fw-bold mb-1">Large Files</span>
+                                        <small class="text-muted">Up to 5 GB per file.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="glance-tile text-center">
+                                        <span class="d-block fw-bold mb-1">Client Access</span>
+                                        <small class="text-muted">FileZilla, WinSCP and Cyberduck.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: What's Included -->
+            <div class="tab-pane fade" id="tab-included" role="tabpanel" aria-labelledby="included-tab">
+                <div class="section-header included-section-header">
+                    <span class="section-tag">WHAT'S INCLUDED</span>
+                    <h2 class="section-title">Practical Extras That Make Daily Transfers Easier</h2>
+                </div>
+
+                <div class="included-grid-shell">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-terminal"></i></span>
+                                <span class="included-check-title">Root Access Available</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-globe2"></i></span>
+                                <span class="included-check-title">Custom-Branded Domain</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
+                                <span class="included-check-title">Resume Interrupted Transfers</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-laptop"></i></span>
+                                <span class="included-check-title">Work From Any Device</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-gear-wide-connected"></i></span>
+                                <span class="included-check-title">Automation-Friendly</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-key"></i></span>
+                                <span class="included-check-title">SSH Key Login</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i></span>
+                                <span class="included-check-title">Cloud Storage Integrations</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+                                <span class="included-check-title">REST API &amp; SDK Access</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-broadcast"></i></span>
+                                <span class="included-check-title">Event-Driven Webhooks</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-activity"></i></span>
+                                <span class="included-check-title">Real-Time Connection &amp; Transfer Monitoring</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-sliders"></i></span>
+                                <span class="included-check-title">Per-User Storage &amp; Bandwidth Quotas</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="included-check-card">
+                                <span class="included-check-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                                <span class="included-check-title">SHA-256 File Integrity Verification</span>
+                                <i class="bi bi-check2 included-check-trailing" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Who Is It For? -->
+            <div class="tab-pane fade" id="tab-usecases" role="tabpanel" aria-labelledby="usecases-tab">
+                <div class="section-header">
+                    <span class="section-tag">WHO IS IT FOR?</span>
+                    <h2 class="section-title">Built for Teams That Move Important Files</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-printer"></i>
+                            <h5>Printing, Media and News Agencies</h5>
+                            <p>Send large artwork, video and layout files to partners and presses without size headaches.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-bank"></i>
+                            <h5>Financial Institutions and Banking</h5>
+                            <p>Exchange statements, reports and reconciliation files over encrypted connections.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-heart-pulse"></i>
+                            <h5>Healthcare and Medical Organisations</h5>
+                            <p>Share reports and records between teams and partners through controlled, user-specific access.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-building"></i>
+                            <h5>Construction and Engineering Companies</h5>
+                            <p>Move drawings, models and site documents that are too large for email.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-box-seam"></i>
+                            <h5>Manufacturing and Supply Chain Businesses</h5>
+                            <p>Exchange orders, inventory files and shipping data with suppliers and distributors.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-cart-check"></i>
+                            <h5>E-commerce and Retail Companies</h5>
+                            <p>Handle product catalogues, images and order files between systems and vendors.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-mortarboard"></i>
+                            <h5>Education and Research Institutions</h5>
+                            <p>Share datasets, course material and research files with staff, students and collaborators.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="included-feature-card h-100">
+                            <i class="bi bi-journal-check"></i>
+                            <h5>Legal and Compliance Organisations</h5>
+                            <p>Exchange case files and sensitive documents with clients through restricted accounts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHOOSING A PROTOCOL (FTP vs SFTP vs FTPS) -->
+<section class="py-5 section-lavender" id="compare">
+    <div class="container py-4">
+        <div class="section-header">
+            <span class="section-tag">CHOOSING A PROTOCOL</span>
+            <h2 class="section-title">FTP, SFTP or FTPS? Choose Your Protocol</h2>
+            <p class="section-subtitle">
+                Compare how the three protocols handle security, ports and everyday use. Our servers are built on SFTP.
+            </p>
+        </div>
+
+        <div class="scs-table-wrapper mb-4">
+            <div class="table-responsive">
+                <table class="table scs-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 19%;">Feature</th>
+                            <th style="width: 27%;">FTP</th>
+                            <th class="highlight-col" style="width: 27%;"><i class="bi bi-shield-lock-fill text-primary me-2"></i> SFTP</th>
+                            <th style="width: 27%;">FTPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Full Name</td>
+                            <td><span class="proto-cell"><i class="bi bi-file-earmark-text text-secondary proto-icon" aria-hidden="true"></i><span>File Transfer Protocol</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>SSH File Transfer Protocol</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-shield text-secondary proto-icon" aria-hidden="true"></i><span>FTP over SSL/TLS (FTP Secure)</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Encryption</td>
+                            <td><span class="proto-cell"><i class="bi bi-x-circle-fill text-danger proto-icon" aria-hidden="true"></i><span>None, data is sent in plain text</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Full encryption using SSH</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>SSL/TLS encryption added to FTP</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Login Protection</td>
+                            <td><span class="proto-cell"><i class="bi bi-x-circle-fill text-danger proto-icon" aria-hidden="true"></i><span>Credentials sent in plain text</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Credentials encrypted</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Encrypted when SSL/TLS is used</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Ports</td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Port 21 plus extra data ports</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>One port (22)</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Port 21 or 990 plus extra data ports</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Firewall Setup</td>
+                            <td><span class="proto-cell"><i class="bi bi-x-circle-fill text-danger proto-icon" aria-hidden="true"></i><span>More complex, multiple ports</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Simple, single port</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>More complex, multiple ports</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Authentication</td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Username and password</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Password or SSH keys</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Username and password, optional client certificates</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Overall Security</td>
+                            <td><span class="proto-cell"><i class="bi bi-x-circle-fill text-danger proto-icon" aria-hidden="true"></i><span>Not suitable for sensitive data</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Strong, SSH-based</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Strong when configured correctly</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Best For</td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Non-sensitive, public files</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Business files, sensitive data and controlled access</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Systems that need FTP with added encryption</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Main Benefit</td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Simple and widely supported</span></span></td>
+                            <td class="highlight-col"><span class="proto-cell"><i class="bi bi-check-circle-fill text-success proto-icon" aria-hidden="true"></i><span>Secure, single-port and easy to manage</span></span></td>
+                            <td><span class="proto-cell"><i class="bi bi-exclamation-triangle-fill text-warning proto-icon" aria-hidden="true"></i><span>Adds encryption to existing FTP workflows</span></span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Action</td>
+                            <td></td>
+                            <td class="highlight-col">
+                                <a href="#plans" class="btn btn-sm btn-primary-scs">Choose SFTP Plan &rarr;</a>
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+@await Html.PartialAsync("_FaqAccordion", new FaqAccordionViewModel
+{
+    Id = "faq",
+    Heading = "Frequently Asked Questions",
+    StripClass = "section-warm-white",
+    Categories = faqs
+})
+
+<!-- CLOSING CTA STRIP (Only place with "Get in Touch" + "WhatsApp Us") -->
+@await Html.PartialAsync("_CtaStrip", cta)
+
+<!-- DIRECT SETUP - SFTP ENQUIRY FORM -->
+@await Html.PartialAsync("_EnquiryForm", enquiryForm)
+
+<!-- CLIENT SHOWCASE (SFTP PAGE ONLY, ABOVE FOOTER) -->
+@{
+    var internationalClients = new[]
+    {
+        new { Name = "Vestas", Img = "/images/clients/international/vestas.png", Opt = "logo-wide" },
+        new { Name = "Star Tower and Parts", Img = "/images/clients/international/star-tower-and-parts.png", Opt = "logo-med" },
+        new { Name = "Microsoft", Img = "/images/clients/international/microsoft.png", Opt = "logo-wide" },
+        new { Name = "Red Hat", Img = "/images/clients/international/red-hat.png", Opt = "logo-wide" },
+        new { Name = "SUSE", Img = "/images/clients/international/suse.svg", Opt = "logo-wide" },
+        new { Name = "ESAB", Img = "/images/clients/international/esab.svg", Opt = "logo-box" },
+        new { Name = "Valeo", Img = "/images/clients/international/valeo.png", Opt = "logo-med" },
+        new { Name = "NVT Phybridge", Img = "/images/clients/international/nvt-phybridge.png", Opt = "logo-wide" },
+        new { Name = "SVM", Img = "/images/clients/international/svm.png", Opt = "logo-wide" },
+        new { Name = "Western Union", Img = "/images/clients/international/western-union.png", Opt = "logo-wide" },
+        new { Name = "Uzbekistan Airways", Img = "/images/clients/international/uzbekistan-airways.png", Opt = "logo-wide" },
+        new { Name = "Irish Web Solutions", Img = "/images/clients/international/irish-web-solutions.png", Opt = "logo-wide" },
+        new { Name = "VTN VCASH", Img = "/images/clients/international/vtn-vcash.png", Opt = "logo-med" },
+        new { Name = "TPH - The Printing House", Img = "/images/clients/international/tph.svg", Opt = "logo-box" },
+        new { Name = "Clean Cayman", Img = "/images/clients/international/clean-cayman.png", Opt = "logo-compact" }
+    };
+
+    var indianClients = new[]
+    {
+        new { Name = "TVS", Img = "/images/clients/indian/tvs.png", Opt = "logo-wide" },
+        new { Name = "Mercedes-Benz", Img = "/images/clients/indian/mercedes-benz.png", Opt = "logo-compact" },
+        new { Name = "Hyundai", Img = "/images/clients/indian/hyundai.png", Opt = "logo-ultrawide" },
+        new { Name = "Vestas India", Img = "/images/clients/indian/vestas-india.png", Opt = "logo-wide" },
+        new { Name = "Hindustan Motors", Img = "/images/clients/indian/hindustan-motors.png", Opt = "logo-compact" },
+        new { Name = "Zoho", Img = "/images/clients/indian/zoho.png", Opt = "logo-med" },
+        new { Name = "Indian Coast Guard", Img = "/images/clients/indian/indian-coast-guard.png", Opt = "logo-compact" },
+        new { Name = "Indian National Congress", Img = "/images/clients/indian/indian-national-congress.png", Opt = "logo-compact" },
+        new { Name = "Chennai Super Kings", Img = "/images/clients/indian/chennai-super-kings.png", Opt = "logo-compact" },
+        new { Name = "ExNoRa International", Img = "/images/clients/indian/exnora-international.png", Opt = "logo-wide" },
+        new { Name = "Witco", Img = "/images/clients/indian/witco.png", Opt = "logo-wide" },
+        new { Name = "Tata Communications", Img = "/images/clients/indian/tata-communications.png", Opt = "logo-ultrawide" },
+        new { Name = "Sunbeam Schools", Img = "/images/clients/indian/sunbeam-schools.png", Opt = "logo-compact" },
+        new { Name = "Chettinad Group of Companies", Img = "/images/clients/indian/chettinad-group.png", Opt = "logo-med" },
+        new { Name = "Government of Tamil Nadu", Img = "/images/clients/indian/government-of-tamil-nadu.png", Opt = "logo-compact" },
+        new { Name = "TNPCB", Img = "/images/clients/indian/tnpcb.png", Opt = "logo-med" },
+        new { Name = "Anjappar", Img = "/images/clients/indian/anjappar.png", Opt = "logo-med" },
+        new { Name = "SDB", Img = "/images/clients/indian/sdb.png", Opt = "logo-compact" }
+    };
+}
+<section class="clients-showcase-section section-lavender py-5" id="clients">
+    <div class="container">
+        <div class="section-header text-center mb-4">
+            <span class="section-tag">OUR CLIENTELE</span>
+            <h2 class="section-title">International &amp; Indian Clients</h2>
+            <p class="section-subtitle mb-0">
+                Organisations across global and Indian markets relying on our business solutions.
+            </p>
+        </div>
+
+        <!-- Section 1: International Clients -->
+        <div class="clients-category-block mb-5">
+            <div class="text-center mb-4">
+                <h3 class="clients-category-pill">
+                    <i class="bi bi-globe2" aria-hidden="true"></i>
+                    <span>International Clients</span>
+                </h3>
+            </div>
+            <div class="clients-marquee-viewport">
+                <div class="clients-marquee-track clients-scroll-rtl">
+                    @foreach (var c in internationalClients)
+                    {
+                        <div class="client-logo-card @c.Opt">
+                            <img src="@c.Img" asp-append-version="true" alt="@c.Name" loading="lazy" />
+                        </div>
+                    }
+                    @foreach (var c in internationalClients)
+                    {
+                        <div class="client-logo-card @c.Opt" aria-hidden="true">
+                            <img src="@c.Img" asp-append-version="true" alt="" loading="lazy" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Indian Clients -->
+        <div class="clients-category-block">
+            <div class="text-center mb-4">
+                <h3 class="clients-category-pill">
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    <span>Indian Clients</span>
+                </h3>
+            </div>
+            <div class="clients-marquee-viewport">
+                <div class="clients-marquee-track clients-scroll-ltr">
+                    @foreach (var c in indianClients)
+                    {
+                        <div class="client-logo-card @c.Opt">
+                            <img src="@c.Img" asp-append-version="true" alt="@c.Name" loading="lazy" />
+                        </div>
+                    }
+                    @foreach (var c in indianClients)
+                    {
+                        <div class="client-logo-card @c.Opt" aria-hidden="true">
+                            <img src="@c.Img" asp-append-version="true" alt="" loading="lazy" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

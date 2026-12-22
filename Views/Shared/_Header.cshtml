@@ -1,0 +1,70 @@
+@{
+    var activePage = ViewData["ActivePage"] as string ?? "";
+    var formAnchor = ViewData["FormAnchor"] as string ?? "#sftp-enquiry";
+}
+<!-- Top Announcement Bar -->
+<div class="top-announcement">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-3">
+            <span><i class="bi bi-shield-lock-fill me-1"></i> SSH-Encrypted File Transfers</span>
+            <span class="d-none d-md-inline text-secondary">|</span>
+            <span class="d-none d-md-inline"><i class="bi bi-file-earmark-arrow-up me-1"></i> Up to 5 GB Per File</span>
+            <span class="d-none d-lg-inline text-secondary">|</span>
+            <span class="d-none d-lg-inline"><i class="bi bi-hdd-network me-1"></i> Dedicated Static IP</span>
+        </div>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+            <a href="tel:+917401666633" class="text-light fw-bold"><i class="bi bi-telephone-fill text-primary me-1"></i> 24/7 Sales: +91 7401 6666 33</a>
+            <span class="text-secondary">|</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Currency Switcher">
+                <button type="button" class="btn btn-primary btn-sm px-2 py-0 currency-toggle-btn active" data-currency="INR" aria-pressed="true">₹ INR</button>
+                <button type="button" class="btn btn-outline-primary btn-sm px-2 py-0 currency-toggle-btn text-white" data-currency="USD" aria-pressed="false">$ USD</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Navigation Bar -->
+<header>
+    <nav class="navbar navbar-expand-lg scs-navbar">
+        <div class="container">
+            <a class="navbar-brand scs-brand" href="/" aria-label="SuperFTPServers.com Home">
+                <span class="scs-brand-icon" aria-hidden="true">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </span>
+                <span class="scs-brand-text">
+                    <span class="scs-brand-wordmark">
+                        <span class="scs-brand-super">Super</span><span class="scs-brand-cloud">FTP</span><span class="scs-brand-server">Servers.com</span>
+                    </span>
+                    <span class="scs-brand-badge">Powered by CELEXSA</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#scsNavbar" aria-controls="scsNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="scsNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link @(activePage == "sftp" ? "active" : "")" href="/">SFTP Servers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activePage == "management" ? "active" : "")" href="/server-management">Server Management</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activePage == "migration" ? "active" : "")" href="/server-migration">Server Migration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activePage == "contact" ? "active" : "")" href="/contact">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <a href="@formAnchor" class="btn btn-primary-scs py-2 px-3 fs-6">
+                        <span>Get Started</span> <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

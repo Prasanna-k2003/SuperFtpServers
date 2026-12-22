@@ -1,0 +1,178 @@
+﻿@model SuperFTPServers.Models.HeroViewModel
+@inject SuperFTPServers.Services.ContentDataService DataService
+@{
+    var hasImage = !string.IsNullOrWhiteSpace(Model.ImageFile) && DataService.ImageExists(Model.ImageFile);
+}
+<section class="strip strip-dark hero-strip">
+    <div class="container hero-grid">
+        <div>
+            <span class="badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                <span>@Model.Badge</span>
+            </span>
+            <h1>@Model.Heading</h1>
+            <p class="hero-description">@Model.Description</p>
+            @if (Model.TrustPoints.Count > 0)
+            {
+                <ul class="hero-trust-grid">
+                    @foreach (var point in Model.TrustPoints)
+                    {
+                        <li>
+                            <svg class="icon-tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                            <span>@point</span>
+                        </li>
+                    }
+                </ul>
+            }
+            <div class="hero-actions">
+                <a href="@Model.PrimaryButtonHref" class="btn btn-primary">
+                    <span>@Model.PrimaryButtonText</span>
+                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                </a>
+                <a href="@Model.SecondaryButtonHref" class="btn btn-secondary-dark">@Model.SecondaryButtonText</a>
+            </div>
+        </div>
+
+        <div class="hero-showcase-card">
+            @if (hasImage)
+            {
+                <img src="~/images/@Model.ImageFile" alt="@Model.ImageAlt" />
+            }
+            else if (Model.ImageFile == "hero-management.jpg")
+            {
+                <div class="hero-svg-wrap" role="img" aria-label="@Model.ImageAlt">
+                    <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="444" height="304" rx="14" fill="#171923" stroke="#A78BFA" stroke-width="1.5" />
+                        <rect x="8" y="8" width="444" height="38" rx="14" fill="#34364F" />
+                        <circle cx="28" cy="27" r="4.5" fill="#A78BFA" />
+                        <circle cx="44" cy="27" r="4.5" fill="#A78BFA" />
+                        <circle cx="60" cy="27" r="4.5" fill="#DCD8FA" />
+                        <rect x="150" y="19" width="160" height="16" rx="8" fill="#34364F" opacity="0.55" />
+                        <text x="230" y="30.5" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">SERVER MANAGEMENT</text>
+
+                        <!-- Left: Server Rack + Health -->
+                        <rect x="30" y="72" width="190" height="150" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                        <rect x="46" y="90" width="158" height="30" rx="6" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="62" cy="105" r="4" fill="#A78BFA" />
+                        <text x="76" y="109" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Service Health</text>
+                        <rect x="46" y="130" width="158" height="30" rx="6" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="62" cy="145" r="4" fill="#A78BFA" />
+                        <text x="76" y="149" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">OS Patching</text>
+                        <rect x="46" y="170" width="158" height="30" rx="6" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="62" cy="185" r="4" fill="#A78BFA" />
+                        <text x="76" y="189" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Security Hardening</text>
+
+                        <!-- Right: Monitoring & Shield -->
+                        <rect x="240" y="72" width="190" height="150" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                        <polyline points="258,150 282,150 296,118 312,166 328,134 344,150 370,150" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="395" cy="120" r="18" fill="#34364F" stroke="#A78BFA" stroke-width="1.8" />
+                        <path d="M395 111l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9v-5l7-3z" fill="#A78BFA" />
+                        <text x="335" y="196" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">CPU &amp; RAM Monitoring</text>
+
+                        <!-- Bottom Status Strip -->
+                        <rect x="30" y="242" width="400" height="46" rx="10" fill="#34364F" stroke="#A78BFA" />
+                        <circle cx="52" cy="265" r="5" fill="#A78BFA" />
+                        <text x="66" y="269" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Agreed Scope &amp; Audits</text>
+                        <rect x="215" y="253" width="1" height="24" fill="#A78BFA" />
+                        <text x="233" y="269" fill="#DCD8FA" font-family="Inter, sans-serif" font-size="11" font-weight="500">Log &amp; Backup Assistance</text>
+                    </svg>
+                </div>
+            }
+            else if (Model.ImageFile == "hero-migration.jpg")
+            {
+                <div class="hero-svg-wrap" role="img" aria-label="@Model.ImageAlt">
+                    <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="444" height="304" rx="14" fill="#171923" stroke="#A78BFA" stroke-width="1.5" />
+                        <rect x="8" y="8" width="444" height="38" rx="14" fill="#34364F" />
+                        <circle cx="28" cy="27" r="4.5" fill="#A78BFA" />
+                        <circle cx="44" cy="27" r="4.5" fill="#A78BFA" />
+                        <circle cx="60" cy="27" r="4.5" fill="#DCD8FA" />
+                        <rect x="148" y="19" width="164" height="16" rx="8" fill="#34364F" opacity="0.55" />
+                        <text x="230" y="30.5" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">MIGRATION ASSESSMENT</text>
+
+                        <!-- Source Environment -->
+                        <rect x="30" y="80" width="130" height="132" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                        <path d="M70 112h18l5 6h20a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H70a3 3 0 0 1-3-3v-30a3 3 0 0 1 3-3z" fill="#34364F" stroke="#DCD8FA" stroke-width="1.6" />
+                        <text x="95" y="176" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Existing SFTP</text>
+                        <text x="95" y="193" text-anchor="middle" fill="#DCD8FA" font-family="Inter, sans-serif" font-size="9.5">Files &amp; Users</text>
+
+                        <!-- Transfer & Validation -->
+                        <line x1="166" y1="146" x2="294" y2="146" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <polygon points="290,140 300,146 290,152" fill="#A78BFA" />
+                        <circle cx="230" cy="146" r="26" fill="#34364F" stroke="#A78BFA" stroke-width="2" />
+                        <polyline points="220,146 227,153 241,139" stroke="#F7F7FC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <text x="230" y="191" text-anchor="middle" fill="#A78BFA" font-family="Inter, sans-serif" font-size="10" font-weight="700">VALIDATED MOVE</text>
+
+                        <!-- Destination Environment -->
+                        <rect x="300" y="80" width="130" height="132" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                        <rect x="322" y="106" width="86" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="334" cy="117" r="3" fill="#A78BFA" />
+                        <line x1="344" y1="117" x2="396" y2="117" stroke="#DCD8FA" stroke-width="2" stroke-linecap="round" />
+                        <rect x="322" y="136" width="86" height="22" rx="5" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="334" cy="147" r="3" fill="#A78BFA" />
+                        <line x1="344" y1="147" x2="396" y2="147" stroke="#DCD8FA" stroke-width="2" stroke-linecap="round" />
+                        <text x="365" y="182" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">New SFTP</text>
+                        <text x="365" y="198" text-anchor="middle" fill="#A78BFA" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Access Verified</text>
+
+                        <!-- Bottom Status Strip -->
+                        <rect x="30" y="242" width="400" height="46" rx="10" fill="#34364F" stroke="#A78BFA" />
+                        <circle cx="52" cy="265" r="5" fill="#A78BFA" />
+                        <text x="66" y="269" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Permissions &amp; Folders</text>
+                        <rect x="215" y="253" width="1" height="24" fill="#A78BFA" />
+                        <text x="233" y="269" fill="#DCD8FA" font-family="Inter, sans-serif" font-size="11" font-weight="500">Post-Migration Checks</text>
+                    </svg>
+                </div>
+            }
+            else
+            {
+                <div class="hero-svg-wrap" role="img" aria-label="@Model.ImageAlt">
+                    <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="444" height="304" rx="14" fill="#171923" stroke="#A78BFA" stroke-width="1.5" />
+                        <!-- Top bar -->
+                        <rect x="8" y="8" width="444" height="38" rx="14" fill="#34364F" />
+                        <circle cx="28" cy="27" r="4.5" fill="#A78BFA" />
+                        <circle cx="44" cy="27" r="4.5" fill="#A78BFA" />
+                        <circle cx="60" cy="27" r="4.5" fill="#DCD8FA" />
+                        <rect x="165" y="19" width="130" height="16" rx="8" fill="#34364F" opacity="0.55" />
+                        <text x="230" y="30.5" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">SFTP :: PORT 22 (SSH)</text>
+
+                        <!-- Left: Client Folder Node -->
+                        <rect x="30" y="84" width="122" height="122" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                        <path d="M62 118h20l6 7h22a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H62a4 4 0 0 1-4-4v-33a4 4 0 0 1 4-4z" fill="#34364F" stroke="#A78BFA" stroke-width="1.8" />
+                        <line x1="70" y1="138" x2="102" y2="138" stroke="#F7F7FC" stroke-width="2" stroke-linecap="round" />
+                        <line x1="70" y1="146" x2="94" y2="146" stroke="#DCD8FA" stroke-width="2" stroke-linecap="round" />
+                        <text x="91" y="184" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Business Files</text>
+
+                        <!-- Center: Encrypted SSH Tunnel + Shield/Padlock -->
+                        <line x1="158" y1="145" x2="302" y2="145" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <polygon points="298,139 308,145 298,151" fill="#A78BFA" />
+                        <circle cx="230" cy="145" r="28" fill="#34364F" stroke="#A78BFA" stroke-width="2" />
+                        <rect x="220" y="143" width="20" height="15" rx="3" fill="#A78BFA" />
+                        <path d="M224 143v-5a6 6 0 0 1 12 0v5" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" />
+                        <text x="230" y="191" text-anchor="middle" fill="#A78BFA" font-family="Inter, sans-serif" font-size="10" font-weight="700">SSH ENCRYPTED</text>
+
+                        <!-- Right: SFTP Server Rack -->
+                        <rect x="308" y="72" width="122" height="146" rx="12" fill="#34364F" stroke="#A78BFA" stroke-width="1.5" />
+                        <rect x="322" y="88" width="94" height="24" rx="5" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="334" cy="100" r="3" fill="#A78BFA" />
+                        <line x1="344" y1="100" x2="404" y2="100" stroke="#DCD8FA" stroke-width="2" stroke-linecap="round" />
+                        <rect x="322" y="120" width="94" height="24" rx="5" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="334" cy="132" r="3" fill="#A78BFA" />
+                        <line x1="344" y1="132" x2="404" y2="132" stroke="#DCD8FA" stroke-width="2" stroke-linecap="round" />
+                        <rect x="322" y="152" width="94" height="24" rx="5" fill="#171923" stroke="#A78BFA" />
+                        <circle cx="334" cy="164" r="3" fill="#A78BFA" />
+                        <line x1="344" y1="164" x2="404" y2="164" stroke="#DCD8FA" stroke-width="2" stroke-linecap="round" />
+                        <text x="369" y="200" text-anchor="middle" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">SFTP Server</text>
+
+                        <!-- Bottom Status Strip -->
+                        <rect x="30" y="242" width="400" height="46" rx="10" fill="#34364F" stroke="#A78BFA" />
+                        <circle cx="52" cy="265" r="5" fill="#A78BFA" />
+                        <text x="66" y="269" fill="#F7F7FC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Dedicated Static IP</text>
+                        <rect x="200" y="253" width="1" height="24" fill="#A78BFA" />
+                        <text x="218" y="269" fill="#DCD8FA" font-family="Inter, sans-serif" font-size="11" font-weight="500">Large File Transfer Ready</text>
+                    </svg>
+                </div>
+            }
+        </div>
+    </div>
+</section>

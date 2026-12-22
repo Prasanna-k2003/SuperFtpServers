@@ -1,0 +1,143 @@
+[
+  {
+    "category": "General SFTP Questions",
+    "items": [
+      {
+        "question": "1. What is SFTP?",
+        "answer": "SFTP stands for SSH File Transfer Protocol. It lets you upload, download and manage files on a remote server through an encrypted SSH connection, so your files and login details are protected while they travel."
+      },
+      {
+        "question": "2. What are the benefits of using SFTP?",
+        "answer": "Encrypted connections, controlled user access, support for large files, and one standard port that is simple to manage on firewalls. It suits businesses that regularly exchange important or sensitive files."
+      },
+      {
+        "question": "3. Which applications can I use to connect?",
+        "answer": "FileZilla, WinSCP and Cyberduck are popular choices. You can also use the sftp command in a terminal on Linux, macOS and Windows."
+      },
+      {
+        "question": "4. Can I access SFTP from a mobile device?",
+        "answer": "Yes. Several mobile apps support SFTP connections. Use the host, port and login details from your account."
+      },
+      {
+        "question": "5. Is SFTP safe on public Wi-Fi?",
+        "answer": "Your login details and files are encrypted while in transit. Even so, prefer trusted networks, keep your device updated and consider using a VPN for extra protection."
+      },
+      {
+        "question": "6. What happens if a transfer gets interrupted?",
+        "answer": "Many SFTP clients can resume an interrupted transfer, so you do not always have to start again. Resume behaviour depends on the client you use."
+      }
+    ]
+  },
+  {
+    "category": "Account and Administration",
+    "items": [
+      {
+        "question": "7. What port does SFTP use?",
+        "answer": "The standard SFTP port is 22. Always check the connection details issued for your account and use the port stated there."
+      },
+      {
+        "question": "8. How can I manage SFTP users?",
+        "answer": "User setup depends on your package and configuration. Tell our team who needs access and we will guide you on the setup."
+      },
+      {
+        "question": "9. Can I create different access permissions?",
+        "answer": "SFTP supports read, write and directory-level permissions. The exact permissions for your account are agreed with our team during setup."
+      },
+      {
+        "question": "10. Can I restrict users to selected folders?",
+        "answer": "Folder-level access can be arranged so that users only see the folders they need. Contact us with your folder and user structure."
+      },
+      {
+        "question": "11. Can I use a dedicated static IP?",
+        "answer": "Yes. A dedicated static IP is included with every SFTP package."
+      },
+      {
+        "question": "12. Can I use my own domain?",
+        "answer": "A branded domain option is available, subject to configuration and any applicable domain charges. Contact us to discuss your requirement."
+      }
+    ]
+  },
+  {
+    "category": "Business and Usage",
+    "items": [
+      {
+        "question": "13. Which SFTP plan is suitable for my business?",
+        "answer": "Use the plan calculator on this page. Enter your storage, bandwidth, file size and user needs and it suggests the smallest published plan that fits. If you are unsure, send us your requirements."
+      },
+      {
+        "question": "14. Can multiple team members access the server?",
+        "answer": "Yes. Small Biz supports up to 100 SFTP users. SME and Corporate support unlimited SFTP users."
+      },
+      {
+        "question": "15. What is the maximum supported file size?",
+        "answer": "Small Biz supports files up to 1 GB, SME up to 2 GB and Corporate up to 5 GB."
+      },
+      {
+        "question": "16. Can I upgrade my SFTP package?",
+        "answer": "Contact our team to discuss moving to a larger plan. If your needs go beyond the Corporate plan, we can discuss a custom configuration."
+      },
+      {
+        "question": "17. Can I transfer files from different locations?",
+        "answer": "Yes. Team members can connect from any location with internet access and valid login details."
+      },
+      {
+        "question": "18. Can I automate recurring file transfers?",
+        "answer": "SFTP works well with scheduled scripts and command-line tools. How you set this up depends on your systems, so tell us your requirement and we will advise."
+      }
+    ]
+  },
+  {
+    "category": "Developer and Technical Questions",
+    "items": [
+      {
+        "question": "19. Can I connect using FileZilla or WinSCP?",
+        "answer": "Yes. In either application, choose SFTP as the protocol and enter your host, port, username and password."
+      },
+      {
+        "question": "20. Can I use SFTP through command-line tools?",
+        "answer": "Yes. The sftp command is available on Linux and macOS and in the OpenSSH client on current Windows versions."
+      },
+      {
+        "question": "21. Can I automate file uploads using scripts?",
+        "answer": "SFTP can be used from scripts written in languages such as Python, PowerShell and Bash. Keep credentials out of shared script files and talk to us about your setup."
+      },
+      {
+        "question": "22. Can I use SSH key authentication?",
+        "answer": "Key-based login is a standard SSH capability and is often preferred for automation. Ask our team whether it can be enabled for your account."
+      },
+      {
+        "question": "23. How can I improve transfer performance?",
+        "answer": "Use a stable connection, bundle many small files into one archive, avoid peak network hours and check that your plan's bandwidth suits your volume. If speed is still low, contact us."
+      },
+      {
+        "question": "24. What should I check if my connection fails?",
+        "answer": "Check these in order: the host or IP address, the port, that the protocol is set to SFTP, your username and password, and whether a firewall or network is blocking the port. Also check that your storage is not full. If it still fails, submit a support request. Do not send passwords or private keys."
+      }
+    ]
+  },
+  {
+    "category": "Security and Compliance",
+    "items": [
+      {
+        "question": "25. Are SFTP transfers encrypted?",
+        "answer": "Yes. SFTP uses SSH to encrypt data and login details while they are in transit."
+      },
+      {
+        "question": "26. Can user activity be monitored?",
+        "answer": "Server logs can record connection activity. The level of logging and reporting depends on your configuration, so ask our team what is available for your account."
+      },
+      {
+        "question": "27. Can I restrict access by IP address?",
+        "answer": "Access restrictions by IP address can often be applied depending on configuration. Contact us with your requirement."
+      },
+      {
+        "question": "28. Is data encrypted while stored on the server?",
+        "answer": "SFTP protects data in transit. Encryption of stored data is a separate storage configuration and is not part of SFTP itself. Contact us if you need it."
+      },
+      {
+        "question": "29. Does SFTP alone make my company compliant with GDPR, HIPAA or PCI-DSS?",
+        "answer": "No. SFTP is one useful security control, but compliance depends on how your organisation handles data overall, including access policies, retention, logging and staff practices. Speak to your compliance adviser."
+      }
+    ]
+  }
+]

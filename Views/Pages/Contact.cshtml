@@ -1,0 +1,110 @@
+@using SuperFTPServers.Models
+@inject SuperFTPServers.Services.ContentDataService DataService
+@{
+    ViewData["Title"] = "Contact SuperFTPServers.com | SFTP Support and Enquiries";
+    ViewData["MetaDescription"] = "Contact the SuperFTPServers.com team for SFTP packages, server management, server migration and technical support.";
+
+    var plans = ViewBag.Plans as List<PlanModel> ?? new List<PlanModel>();
+
+    var enquiryForm = new EnquiryFormViewModel
+    {
+        FormId = "contact-enquiry",
+        SourceTag = "Contact",
+        Heading = "Get in Touch With Our Team",
+        Description = "Tell us about your SFTP package, server-management requirements or migration request. Our team will review your enquiry and assist you.",
+        SubmitButtonText = "Submit Request",
+        CompanyRequired = false,
+        StripClass = "section-lavender",
+        Plans = plans
+    };
+}
+
+<!-- 1. SUPPORT HERO -->
+<section class="hero-section contact-support-hero" id="support-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="hero-pill">
+                    <i class="bi bi-headset"></i> SUPPORT
+                </div>
+                <h1 class="hero-title">
+                    Expert Support, <span>Whenever You Need It</span>
+                </h1>
+                <p class="hero-subtitle mb-3">
+                    Get assistance with your SFTP connections, account access and file-transfer requirements. Submit a support request and our team will guide you through the next steps.
+                </p>
+
+                <div class="hero-trust-bar mb-3">
+                    <div class="hero-trust-item">
+                        <i class="bi bi-clock-history text-success"></i> Support Ticket Submission.
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-hdd-network text-info"></i> SFTP and Technical Assistance.
+                    </div>
+                    <div class="hero-trust-item">
+                        <i class="bi bi-shield-check text-warning"></i> Secure Support Communication.
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="https://support.celexsa.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary-scs fs-6">
+                        <i class="bi bi-headset"></i> 24/7 Support <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-datacenter-wrapper">
+                    <div class="hero-datacenter-card">
+                        <img src="~/images/support-agent.jpg" asp-append-version="true"
+                             alt="Customer support representative wearing a headset assisting a client"
+                             class="contact-support-img" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. CONTACT FORM -->
+@await Html.PartialAsync("_EnquiryForm", enquiryForm)
+
+<!-- 3. VISIT US STRIP -->
+<section class="py-5 section-lavender" id="visit-us">
+    <div class="container">
+        <div class="visit-us-strip">
+            <h2 class="visit-us-title">Visit Us</h2>
+            <div class="row g-4">
+                <div class="col-md-4 visit-us-col-sep">
+                    <div class="visit-us-item">
+                        <i class="bi bi-building visit-us-icon" aria-hidden="true"></i>
+                        <div>
+                            <div class="visit-us-label">MANAGED BY</div>
+                            <p class="visit-us-value">CELEXSA Technologies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 visit-us-col-sep">
+                    <div class="visit-us-item">
+                        <i class="bi bi-geo-alt visit-us-icon" aria-hidden="true"></i>
+                        <div>
+                            <div class="visit-us-label">ADDRESS</div>
+                            <p class="visit-us-value">2/609, Rajiv Gandhi Salai, Seevaram, Thoraipakkam, Tamil Nadu 600097.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="visit-us-item">
+                        <i class="bi bi-telephone visit-us-icon" aria-hidden="true"></i>
+                        <div>
+                            <div class="visit-us-label">CALL US</div>
+                            <p class="visit-us-value">
+                                <a href="tel:+917401666633">+91 7401 6666 33</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
