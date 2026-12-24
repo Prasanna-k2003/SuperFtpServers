@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SuperFTPServers")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3a68a44893560d574032bb2983612f17f2f6182")]
 [assembly: System.Reflection.AssemblyProductAttribute("SuperFTPServers")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SuperFTPServers")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

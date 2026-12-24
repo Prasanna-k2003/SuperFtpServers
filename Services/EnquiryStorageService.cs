@@ -31,7 +31,7 @@ public class EnquiryStorageService
             Consent = input.Consent ? "Yes" : "No",
             FullName = input.FullName.Trim(),
             CompanyName = NullIfEmpty(input.CompanyName),
-            BusinessEmail = input.BusinessEmail.Trim(),
+            BusinessEmail = NullIfEmpty(input.BusinessEmail),
             PhoneNumber = input.PhoneNumber.Trim(),
             SelectedPackage = NullIfEmpty(input.SelectedPackage),
             ExpectedStorage = NullIfEmpty(input.ExpectedStorage),

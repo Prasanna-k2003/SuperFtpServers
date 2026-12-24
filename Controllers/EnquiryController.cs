@@ -18,12 +18,6 @@ public class EnquiryController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Submit([FromForm] EnquirySubmissionInput input)
     {
-        if (string.Equals(input.SourceTag, "SFTP", StringComparison.OrdinalIgnoreCase)
-            && string.IsNullOrWhiteSpace(input.CompanyName))
-        {
-            ModelState.AddModelError(nameof(input.CompanyName), "Please enter your company name.");
-        }
-
         if (!ModelState.IsValid)
         {
             var errors = ModelState

@@ -5,6 +5,24 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentCurrency = 'INR';
     let currentCycle = 'monthly'; // Default Monthly
 
+    // Dynamically measure real top bar + navbar height for full-viewport hero sizing
+    const topBar = document.querySelector('.top-announcement');
+    const siteHeader = document.querySelector('header');
+    function updateHeaderHeightVar() {
+        const topH = topBar ? topBar.getBoundingClientRect().height : 0;
+        const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+        const totalH = Math.ceil(topH + headerH);
+        document.documentElement.style.setProperty('--site-header-height', `${totalH}px`);
+    }
+    updateHeaderHeightVar();
+    window.addEventListener('load', updateHeaderHeightVar);
+    window.addEventListener('resize', updateHeaderHeightVar);
+    if (typeof ResizeObserver === 'function') {
+        const headerObserver = new ResizeObserver(updateHeaderHeightVar);
+        if (topBar) headerObserver.observe(topBar);
+        if (siteHeader) headerObserver.observe(siteHeader);
+    }
+
     // Navbar scroll effect
     const navbar = document.querySelector('.scs-navbar');
     window.addEventListener('scroll', () => {
@@ -18,17 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function fmtAmount(val, currency) {
         if (currency === 'USD') {
             const n = Number(val);
-            return Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2);
+            return Number.isInteger(n)
+                ? n.toLocaleString('en-US')
+                : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         return Math.round(Number(val)).toLocaleString('en-IN');
     }
 
     function fmtOrigAmount(val, currency) {
-        const orig = Math.round(Number(val) / 0.3);
-        if (currency === 'USD') {
-            return orig.toLocaleString('en-US');
-        }
-        return orig.toLocaleString('en-IN');
+        return fmtAmount(val, currency);
     }
 
     function fmtCurrency(val, currency) {
@@ -77,10 +93,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const sym = currentCurrency === 'USD' ? '$' : '₹';
         const periodLabel = currentCycle === 'yearly' ? '/ year' : '/ month';
 
-        // 1. Pricing cards (INR/USD + Monthly/Yearly, exact table values, crossed-out = displayed / 0.3 rounded)
+        // 1. Pricing cards (INR/USD + Monthly/Yearly, exact table values, no recalculation or rounding)
         document.querySelectorAll('.plan-price-box').forEach(box => {
             const attrName = `data-${currentCurrency.toLowerCase()}-${currentCycle}`;
+            const origAttrName = `${attrName}-orig`;
             const displayed = parseFloat(box.getAttribute(attrName) || '0');
+            const origVal = parseFloat(box.getAttribute(origAttrName) || '0');
 
             const origEl = box.querySelector('.plan-original-strike');
             const symEl = box.querySelector('.plan-currency');
@@ -90,16 +108,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const cardEl = box.closest('.pricing-card');
             const saveTextEl = cardEl?.querySelector('.save-badge-text');
 
-            if (origEl) origEl.textContent = sym + fmtOrigAmount(displayed, currentCurrency);
+            if (origEl) origEl.textContent = sym + fmtOrigAmount(origVal, currentCurrency);
             if (symEl) symEl.textContent = sym;
             if (amtEl) amtEl.textContent = fmtAmount(displayed, currentCurrency);
             if (periodEl) periodEl.textContent = periodLabel;
             if (subEl) {
-                subEl.textContent = currentCycle === 'yearly'
-                    ? 'Yearly billing is shown with a 70% saving. Pay monthly or yearly. Storage and bandwidth are shown on each package.'
-                    : 'Pay monthly or yearly. Yearly billing is shown with a 70% saving. Storage and bandwidth are shown on each package.';
+                subEl.textContent = 'Flexible monthly or yearly billing. Choose the storage and bandwidth that suit your business.';
             }
-            if (saveTextEl) saveTextEl.textContent = 'Save 70%';
+            if (saveTextEl) saveTextEl.textContent = 'Save 20%';
         });
 
         // 2. Calculator result
@@ -174,6 +190,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 ['ExpectedBandwidth', calcValues.bandwidthTB + ' TB'],
                 ['MaximumFileSize', calcValues.maxFileGB + ' GB']
             ];
+            if (calcValues.usersText) {
+                pairs.push(['NumberOfUsers', calcValues.usersText]);
+            }
             pairs.forEach(([name, val]) => {
                 const field = sftpFormSection.querySelector(`[name="${name}"]`);
                 if (field) {
@@ -196,6 +215,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const priceStr = fmtCurrency(priceVal, currentCurrency);
                 const cycleLabel = currentCycle === 'yearly' ? 'Yearly' : 'Monthly';
                 reqField.value = `Package: ${planName} | Currency: ${currentCurrency} | Billing: ${cycleLabel} | Price: ${priceStr} / ${currentCycle === 'yearly' ? 'year' : 'month'}`;
+            } else if (planId === 'custom' && reqField) {
+                reqField.value = 'Package: Custom Configuration | Custom quotation required';
             }
         }
         sftpFormSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -296,9 +317,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const calcRoot = document.getElementById('sftp-calculator');
     if (calcRoot) {
         const calcPackages = [
-            { id: 'small-biz', name: 'SMALL BIZ', storageGB: 100, bandwidthTB: 1, maxFileGB: 1, usersText: '100 SFTP users', inrMonthly: 2499, inrYearly: 29990, usdMonthly: 33.25, usdYearly: 399 },
-            { id: 'sme', name: 'SME', storageGB: 200, bandwidthTB: 2, maxFileGB: 2, usersText: 'Unlimited SFTP users', inrMonthly: 4999, inrYearly: 59990, usdMonthly: 66.58, usdYearly: 799 },
-            { id: 'corporate', name: 'CORPORATE', storageGB: 500, bandwidthTB: 5, maxFileGB: 5, usersText: 'Unlimited SFTP users', inrMonthly: 8333, inrYearly: 99990, usdMonthly: 108.25, usdYearly: 1299 }
+            { id: 'small-biz', name: 'SMALL BIZ', storageGB: 100, bandwidthTB: 1, maxFileGB: 1, usersText: '100 SFTP users', inrMonthly: 2500, inrYearly: 25000, usdMonthly: 33, usdYearly: 333 },
+            { id: 'sme', name: 'SME', storageGB: 200, bandwidthTB: 2, maxFileGB: 2, usersText: 'Unlimited SFTP users', inrMonthly: 5000, inrYearly: 50000, usdMonthly: 67, usdYearly: 667 },
+            { id: 'corporate', name: 'CORPORATE', storageGB: 500, bandwidthTB: 5, maxFileGB: 5, usersText: 'Unlimited SFTP users', inrMonthly: 18333, inrYearly: 183340, usdMonthly: 244, usdYearly: 2445 }
         ];
 
         const storageSlider = document.getElementById('calc-storage-slider');
@@ -318,35 +339,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let currentMatched = calcPackages[0];
 
-        function getCalcPrice(pkg) {
-            if (currentCurrency === 'USD') {
-                return currentCycle === 'yearly' ? pkg.usdYearly : pkg.usdMonthly;
-            }
-            return currentCycle === 'yearly' ? pkg.inrYearly : pkg.inrMonthly;
+        function getUnroundedMonthlyINR(vals) {
+            const storageSteps = Math.max(0, vals.storageGB - 100) / 50;
+            const bwSteps = Math.max(0, vals.bandwidthTB - 1);
+            const fileSteps = Math.max(0, vals.maxFileGB - 1);
+
+            const l1Storage = Math.min(2, storageSteps);       // 100–200 GB (2 steps of 50 GB)
+            const l2Storage = Math.max(0, storageSteps - 2);   // > 200 GB
+
+            const l1Bw = Math.min(1, bwSteps);                 // 1–2 TB
+            const l2Bw = Math.max(0, bwSteps - 1);             // > 2 TB
+
+            const l1File = Math.min(1, fileSteps);             // 1–2 GB
+            const l2File = Math.max(0, fileSteps - 1);         // > 2 GB
+
+            return 2500
+                + (l1Storage * 416.6667) + (l2Storage * 740.72)
+                + (l1Bw * 833.3333)      + (l2Bw * 1481.44)
+                + (l1File * 833.3333)    + (l2File * 1481.44);
         }
 
-        function getAboveCorporatePrice(vals) {
-            const rates = currentCurrency === 'USD'
-                ? { corp: 108.25, storage: 0.0463, bandwidth: 4.63, maxFile: 4.63 }
-                : { corp: 8333, storage: 3.70, bandwidth: 370.44, maxFile: 370.44 };
-
-            const extraStorage = Math.max(0, vals.storageGB - 500);
-            const extraBandwidth = Math.max(0, vals.bandwidthTB - 5);
-            const extraFile = Math.max(0, vals.maxFileGB - 5);
-
-            const rawMonthly = rates.corp +
-                (extraStorage * rates.storage) +
-                (extraBandwidth * rates.bandwidth) +
-                (extraFile * rates.maxFile);
-
-            const monthly = currentCurrency === 'USD'
-                ? Number(rawMonthly.toFixed(2))
-                : Math.round(rawMonthly);
-
-            if (currentCycle === 'yearly') {
-                return Math.round(monthly * 12 * 0.8);
+        function getCalcDisplayPrice(vals, exactMatch) {
+            if (exactMatch) {
+                if (currentCurrency === 'USD') {
+                    return currentCycle === 'yearly' ? exactMatch.usdYearly : exactMatch.usdMonthly;
+                }
+                return currentCycle === 'yearly' ? exactMatch.inrYearly : exactMatch.inrMonthly;
             }
-            return monthly;
+            const m = getUnroundedMonthlyINR(vals);
+            const inrYearly = m * 10;
+            if (currentCurrency === 'USD') {
+                return currentCycle === 'yearly'
+                    ? Math.round(inrYearly / 75)
+                    : Math.round(m / 75);
+            }
+            return currentCycle === 'yearly'
+                ? Math.round(inrYearly)
+                : Math.round(m);
         }
 
         function clamp(val, min, max) {
@@ -373,6 +402,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateCalculatorResult = function () {
             const vals = getValues();
+            const exactMatch = calcPackages.find(p =>
+                p.storageGB === vals.storageGB &&
+                p.bandwidthTB === vals.bandwidthTB &&
+                p.maxFileGB === vals.maxFileGB
+            ) || null;
             const matched = calcPackages.find(p =>
                 p.storageGB >= vals.storageGB &&
                 p.bandwidthTB >= vals.bandwidthTB &&
@@ -380,28 +414,15 @@ document.addEventListener('DOMContentLoaded', () => {
             ) || null;
 
             currentMatched = matched;
-            if (matched) {
-                const priceVal = getCalcPrice(matched);
-                if (priceWrap) priceWrap.hidden = false;
-                if (customLabel) customLabel.hidden = true;
-                if (resultSymbol) resultSymbol.textContent = currentCurrency === 'USD' ? '$' : '₹';
-                if (resultPrice) resultPrice.textContent = fmtAmount(priceVal, currentCurrency);
-                if (resultPeriod) resultPeriod.textContent = currentCycle === 'yearly' ? '/ year' : '/ month';
-                if (usersNote) {
-                    usersNote.textContent = matched.usersText;
-                    usersNote.hidden = false;
-                }
-            } else {
-                const priceVal = getAboveCorporatePrice(vals);
-                if (priceWrap) priceWrap.hidden = false;
-                if (customLabel) customLabel.hidden = true;
-                if (resultSymbol) resultSymbol.textContent = currentCurrency === 'USD' ? '$' : '₹';
-                if (resultPrice) resultPrice.textContent = fmtAmount(priceVal, currentCurrency);
-                if (resultPeriod) resultPeriod.textContent = currentCycle === 'yearly' ? '/ year' : '/ month';
-                if (usersNote) {
-                    usersNote.textContent = 'Unlimited SFTP users';
-                    usersNote.hidden = false;
-                }
+            const priceVal = getCalcDisplayPrice(vals, exactMatch);
+            if (priceWrap) priceWrap.hidden = false;
+            if (customLabel) customLabel.hidden = true;
+            if (resultSymbol) resultSymbol.textContent = currentCurrency === 'USD' ? '$' : '₹';
+            if (resultPrice) resultPrice.textContent = fmtAmount(priceVal, currentCurrency);
+            if (resultPeriod) resultPeriod.textContent = currentCycle === 'yearly' ? '/ year' : '/ month';
+            if (usersNote) {
+                usersNote.textContent = matched ? matched.usersText : 'Unlimited SFTP users';
+                usersNote.hidden = false;
             }
         };
 
@@ -448,12 +469,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         choosePlanBtn?.addEventListener('click', () => {
             const vals = getValues();
+            const exactMatch = calcPackages.find(p =>
+                p.storageGB === vals.storageGB &&
+                p.bandwidthTB === vals.bandwidthTB &&
+                p.maxFileGB === vals.maxFileGB
+            ) || null;
             const cycleLabel = currentCycle === 'yearly' ? 'Yearly' : 'Monthly';
             const unitLabel = currentCycle === 'yearly' ? 'year' : 'month';
+            const priceVal = getCalcDisplayPrice(vals, exactMatch);
+            const priceStr = fmtCurrency(priceVal, currentCurrency) + ' / ' + unitLabel;
             if (currentMatched) {
                 const mappedPlan = contactPlanMap[currentMatched.id] || 'Custom';
-                const priceVal = getCalcPrice(currentMatched);
-                const priceStr = fmtCurrency(priceVal, currentCurrency) + ' / ' + unitLabel;
                 const specsStr = `${vals.storageGB} GB Storage, ${vals.bandwidthTB} TB Bandwidth, Up to ${vals.maxFileGB} GB Maximum File Size, ${currentMatched.usersText}`;
                 const qs = new URLSearchParams({
                     plan: mappedPlan,
@@ -464,8 +490,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 window.location.href = `/contact?${qs.toString()}#contact-enquiry`;
             } else {
-                const priceVal = getAboveCorporatePrice(vals);
-                const priceStr = fmtCurrency(priceVal, currentCurrency) + ' / ' + unitLabel;
                 const specsStr = `${vals.storageGB} GB Storage, ${vals.bandwidthTB} TB Bandwidth, Up to ${vals.maxFileGB} GB Maximum File Size (Custom configuration)`;
                 const qs = new URLSearchParams({
                     plan: 'Custom',
@@ -548,6 +572,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     const err = form.querySelector(`[data-error-for="${field.name}"]`);
                     if (err) err.textContent = 'This field is required.';
                 } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                    hasError = true;
+                    field.classList.add('is-invalid');
+                    const err = form.querySelector(`[data-error-for="${field.name}"]`);
+                    if (err) err.textContent = 'Please enter a valid email address.';
+                }
+            });
+            form.querySelectorAll('input[type="email"]:not([data-required="true"])').forEach(field => {
+                const val = (field.value || '').trim();
+                if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
                     hasError = true;
                     field.classList.add('is-invalid');
                     const err = form.querySelector(`[data-error-for="${field.name}"]`);

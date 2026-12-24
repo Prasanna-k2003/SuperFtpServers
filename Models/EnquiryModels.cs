@@ -28,10 +28,9 @@ public class EnquirySubmissionInput
     [StringLength(150)]
     public string? CompanyName { get; set; }
 
-    [Required(ErrorMessage = "Please enter your business email.")]
     [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
     [StringLength(180)]
-    public string BusinessEmail { get; set; } = string.Empty;
+    public string? BusinessEmail { get; set; }
 
     [Required(ErrorMessage = "Please enter your phone number.")]
     [StringLength(40)]
@@ -76,7 +75,7 @@ public class EnquirySubmissionRecord
 
     public string FullName { get; set; } = string.Empty;
     public string? CompanyName { get; set; }
-    public string BusinessEmail { get; set; } = string.Empty;
+    public string? BusinessEmail { get; set; }
     public string PhoneNumber { get; set; } = string.Empty;
 
     public string? SelectedPackage { get; set; }

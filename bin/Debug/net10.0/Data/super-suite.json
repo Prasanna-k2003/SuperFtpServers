@@ -1,9 +1,9 @@
 [
   { "label": "FTP Servers", "url": "https://superftpservers.com/" },
-  { "label": "Cloud Servers", "url": "https://supercloudservers.com/" },
   { "label": "VPS Servers", "url": null },
   { "label": "Linux Servers", "url": "https://superlinuxservers.com/" },
   { "label": "Windows Servers", "url": "https://superwindowsservers.com/" },
+  { "label": "Cloud Servers", "url": "https://supercloudservers.com/" },
   { "label": "Email Servers", "url": "https://superemailservers.com/" },
   { "label": "SMTP Servers", "url": "https://supermailservers.com/" }
 ]
