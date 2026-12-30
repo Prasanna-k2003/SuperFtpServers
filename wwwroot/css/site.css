@@ -2285,6 +2285,16 @@ main .cta-banner .btn-light.text-primary:hover {
     color: var(--mint-highlight) !important;
 }
 
+.footer-bottom .footer-celexsa {
+    color: var(--soft-iris);
+    font-weight: 700;
+    transition: color 180ms ease;
+}
+
+.footer-bottom .footer-powered-link:hover .footer-celexsa {
+    color: #F7F7FC;
+}
+
 /* Responsive tweaks */
 @media (max-width: 991.98px) {
     .hero-title {
@@ -3917,6 +3927,22 @@ main .sftp-pricing-card .sftp-buy-btn.btn-primary-scs:active {
         height: 72px;
         padding: 10px;
     }
+}
+
+.policy-contact-link {
+    color: var(--indigo-slate);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--soft-iris);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.policy-contact-link:hover,
+.policy-contact-link:focus-visible {
+    color: var(--deep-ink);
+    text-decoration-color: var(--deep-ink);
 }
 
 /* ==========================================================================

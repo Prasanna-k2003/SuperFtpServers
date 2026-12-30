@@ -8,10 +8,17 @@ namespace SuperFTPServers.Controllers;
 public class EnquiryController : Controller
 {
     private readonly EnquiryStorageService _storage;
+    private readonly IConfiguration _configuration;
+    private readonly ILogger<EnquiryController> _logger;
 
-    public EnquiryController(EnquiryStorageService storage)
+    public EnquiryController(
+        EnquiryStorageService storage,
+        IConfiguration configuration,
+        ILogger<EnquiryController> logger)
     {
         _storage = storage;
+        _configuration = configuration;
+        _logger = logger;
     }
 
     [HttpPost("submit")]
@@ -37,6 +44,13 @@ public class EnquiryController : Controller
         }
 
         var record = await _storage.SaveAsync(input);
+        var recipientEmail = _configuration["EnquirySettings:RecipientEmail"];
+
+        _logger.LogInformation(
+            "Enquiry {EnquiryId} ({SourceTag}) received and routed to recipient {RecipientEmail}.",
+            record.Id,
+            record.SourceTag,
+            recipientEmail);
 
         if (IsAjaxRequest())
         {
